@@ -28,7 +28,7 @@
 Clona el repositorio y ejecuta `install.sh`.
 
 ```bash
-git clone https://github.com/cyansaju-sys/config_linux.git && cd config_linux && ./install.sh
+git clone https://github.com/cyansaju-sys/hatsune-shell.git && cd hatsune-shell && ./install.sh
 ```
 
 | Comando | Qué hace |

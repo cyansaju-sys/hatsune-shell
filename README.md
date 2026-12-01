@@ -1,143 +1,166 @@
-# Configuración de fastfetch y Kitty
+<div align="center">
 
-personalización de la terminal
+# Hatsune Shell
 
-## Instalación
+**Mi entorno Linux personal: terminal, tiling y login, todo con tema Miku** 💙
 
-Clona el repositorio y ejecuta `install.sh`. El script copia `fastfetch` y `kitty` a `~/.config/`, haciendo backup de cualquier configuración existente antes de sobrescribirla, e instala el script de tiling `hyprkwin` si hay KDE Plasma 6. Con `./install.sh --hyprkwin` instala solo HyprKWin y no toca `fastfetch` ni `kitty`.
+> 🚧 **Proyecto en proceso.** Aún está en desarrollo: puede cambiar, y algunas partes están incompletas.
+
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)
+![KDE Plasma](https://img.shields.io/badge/KDE_Plasma_6-1D99F3?style=for-the-badge&logo=kde&logoColor=white)
+![Kitty](https://img.shields.io/badge/Kitty-6C5CE7?style=for-the-badge&logo=gnometerminal&logoColor=white)
+![Zsh](https://img.shields.io/badge/Zsh-F15A24?style=for-the-badge&logo=zsh&logoColor=white)
+[![MIT](https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge)](./LICENSE)
+
+[Instalación](#-instalación) ·
+[fastfetch](#-fastfetch) ·
+[kitty](#-kitty) ·
+[zsh](#-zsh) ·
+[miku-login](#-miku-login-tema-sddm) ·
+[HyprKWin](#-hyprkwin-tiling-para-kwin)
+
+</div>
+
+---
+
+## 📦 Instalación
+
+Clona el repositorio y ejecuta `install.sh`.
 
 ```bash
 git clone https://github.com/cyansaju-sys/config_linux.git && cd config_linux && ./install.sh
 ```
 
-## fastfetch
-![example](./docs/capturas/fastfetch.png)
-Muestra información del sistema al abrir la terminal. Usa imagen personalizada (Miku) renderizada con el protocolo gráfico de Kitty.
+| Comando | Qué hace |
+|---|---|
+| `./install.sh` | Copia `fastfetch` y `kitty` a `~/.config/` (con backup de lo existente) e instala `hyprkwin` si hay KDE Plasma 6 |
+| `./install.sh --hyprkwin` | Instala **solo** HyprKWin; no toca `fastfetch` ni `kitty` |
 
-### Dependencias
+> 🛡️ Antes de sobrescribir, el script guarda tu configuración actual como `<carpeta>.bak.<fecha>`.
 
-##### Distribuciones basadas en Arch Linux
+---
+
+## ✨ fastfetch
+
+![fastfetch](./docs/capturas/fastfetch.png)
+
+Muestra información del sistema al abrir la terminal, con una imagen personalizada (Miku) renderizada con el protocolo gráfico de Kitty.
+
+<details>
+<summary><b>📥 Dependencias e instalación manual</b></summary>
+
+<br>
+
+**Arch Linux y derivadas**
 ```bash
 pacman -S fastfetch
 ```
 
-##### Distribuciones basadas en Debian
-
+**Debian y derivadas**
 ```bash
 apt install fastfetch
-
 ```
 
-### Instalación
-
-Incluida en `./install.sh` (ver [Instalación](#instalación)). Para instalarla manualmente:
-
+**Instalación manual** (incluida en `./install.sh`)
 ```bash
 mkdir -p ~/.config/fastfetch
-# copiar el directorio fastfetch
 cp -r conf/fastfetch ~/.config/fastfetch
 ```
 
-### Módulos que muestra
+</details>
 
-| Módulo    | Descripción              |
-|-----------|--------------------------|
-| Kernel    | Versión del kernel        |
-| Packages  | Paquetes instalados       |
-| WM        | Gestor de ventanas        |
-| Icons     | Tema de iconos            |
-| Font      | Fuente del sistema        |
-| CPU       | Procesador                |
-| GPU       | Tarjeta gráfica           |
-| Memory    | RAM usada / total         |
-| Swap      | Swap usada / total        |
-| Network   | IP local                  |
-| Uptime    | Tiempo encendido          |
+### 📊 Módulos que muestra
 
-### Notas
+| Módulo | Descripción | Módulo | Descripción |
+|---|---|---|---|
+| 🐧 Kernel | Versión del kernel | 🧠 CPU | Procesador |
+| 📦 Packages | Paquetes instalados | 🎮 GPU | Tarjeta gráfica |
+| 🪟 WM | Gestor de ventanas | 💾 Memory | RAM usada / total |
+| 🎨 Icons | Tema de iconos | 🔄 Swap | Swap usada / total |
+| 🔤 Font | Fuente del sistema | 🌐 Network | IP local |
+| ⏱️ Uptime | Tiempo encendido | | |
 
-- El logo requiere que el terminal sea **Kitty** (usa `type: "kitty"` para el protocolo gráfico).
-- Para cambiar la imagen, reemplaza `~/.config/fastfetch/images/miku.png` y ajusta `width`/`height` en `config.jsonc` si es necesario.
-- Para ejecutarlo automáticamente al abrir la terminal, agrega `fastfetch` al final de `~/.zshrc` o `~/.bashrc`.
+### 📝 Notas
+
+- El logo requiere **Kitty** (usa `type: "kitty"` para el protocolo gráfico).
+- Para cambiar la imagen, reemplaza `~/.config/fastfetch/images/miku.png` y ajusta `width`/`height` en `config.jsonc` si hace falta.
+- Para ejecutarlo al abrir la terminal, mira la sección [zsh](#-zsh).
 
 ---
 
-## kitty
-![example](./docs/capturas/kitty.png)
+## 🐱 kitty
 
-Terminal emulador con soporte de GPU, protocolo gráfico, pestañas y alta personalización.
+![kitty](./docs/capturas/kitty.png)
 
-### Dependencias
+Emulador de terminal con soporte de GPU, protocolo gráfico, pestañas y mucha personalización.
 
-##### Distribuciones basadas en Arch Linux
+<details>
+<summary><b>📥 Dependencias e instalación manual</b></summary>
+
+<br>
+
+**Arch Linux y derivadas**
 ```bash
 pacman -S kitty
 ```
 
-##### Distribuciones basadas en Debian
+**Debian y derivadas**
 ```bash
 apt install kitty
 ```
 
-
-> **Opcional:** instala una Nerd Font para ver los iconos correctamente (ej. JetBrains Mono Nerd Font).
+> 💡 **Opcional:** instala una Nerd Font para ver bien los iconos (ej. JetBrains Mono Nerd Font).
 > ```bash
 > pacman -S ttf-jetbrains-mono-nerd
 > ```
 
-### Instalación
-
-Incluida en `./install.sh` (ver [Instalación](#instalación)). Para instalarla manualmente:
-
+**Instalación manual** (incluida en `./install.sh`)
 ```bash
 mkdir -p ~/.config/kitty
-# copiar el directorio kitty
 cp -r conf/kitty ~/.config/kitty
 ```
 
-### Configuración principal (`kitty.conf`)
+</details>
 
-| Sección       | Opciones destacadas                                              |
-|---------------|------------------------------------------------------------------|
-| Fuente        | Tamaño 10pt. Descomenta `font_family` para usar Nerd Font.       |
-| Ventana       | Padding de 4px, opacidad 85%, recuerda tamaño al reabrir.        |
-| Tab bar       | Estilo powerline slanted en la parte inferior.                   |
-| Scrollback    | 10 000 líneas de historial.                                      |
-| URLs          | Subrayado curly, se abren con la app por defecto del sistema.    |
-| Clipboard     | Copia automática al seleccionar texto.                           |
-| Shell         | Usa `/usr/bin/zsh` con shell integration activada.               |
-| Rendimiento   | Repaint delay 8ms, input delay 3ms, sincronizado al monitor.     |
+### ⚙️ Configuración principal (`kitty.conf`)
 
-### Atajos de teclado
+| Sección | Opciones destacadas |
+|---|---|
+| 🔤 Fuente | Tamaño 10pt. Descomenta `font_family` para usar Nerd Font |
+| 🪟 Ventana | Padding de 4px, opacidad 85%, recuerda el tamaño al reabrir |
+| 🗂️ Tab bar | Estilo powerline slanted en la parte inferior |
+| 📜 Scrollback | 10 000 líneas de historial |
+| 🔗 URLs | Subrayado curly, se abren con la app por defecto del sistema |
+| 📋 Clipboard | Copia automática al seleccionar texto |
+| 🐚 Shell | `/usr/bin/zsh` con shell integration activada |
+| 🚀 Rendimiento | Repaint delay 8ms, input delay 3ms, sincronizado al monitor |
 
-| Atajo                | Acción                                      |
-|----------------------|---------------------------------------------|
-| `Ctrl+Shift+Enter`   | Nueva ventana en el directorio actual        |
-| `Ctrl+Shift+T`       | Nueva pestaña en el directorio actual        |
-| `Ctrl+=`             | Aumentar tamaño de fuente                    |
-| `Ctrl+-`             | Reducir tamaño de fuente                     |
-| `Ctrl+0`             | Restaurar tamaño de fuente                   |
-| `Ctrl+Shift+K`       | Limpiar pantalla y scrollback                |
-| `Ctrl+Shift+U`       | Scroll una página arriba                     |
-| `Ctrl+Shift+D`       | Scroll una página abajo                      |
-| `F11`                | Pantalla completa                            |
-| `Ctrl+Shift+A M/L`   | Subir / bajar opacidad (dynamic opacity)     |
+### ⌨️ Atajos de teclado
 
+| Atajo | Acción |
+|---|---|
+| `Ctrl+Shift+Enter` | Nueva ventana en el directorio actual |
+| `Ctrl+Shift+T` | Nueva pestaña en el directorio actual |
+| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Aumentar / reducir / restaurar tamaño de fuente |
+| `Ctrl+Shift+K` | Limpiar pantalla y scrollback |
+| `Ctrl+Shift+U` / `Ctrl+Shift+D` | Scroll una página arriba / abajo |
+| `F11` | Pantalla completa |
+| `Ctrl+Shift+A M/L` | Subir / bajar opacidad (dynamic opacity) |
 
 ---
 
-## zsh
-![example](./docs/capturas/zshconf.png)
+## 🐚 zsh
 
-Configuración de `~/.zshrc` para ejecutar fastfetch **solo en la primera ventana de Kitty**. Las ventanas siguientes no lo muestran, y si se cierra la que lo ejecutó, la próxima ventana vuelve a mostrarlo.
-
-### Instalación
+Configuración de `~/.zshrc` para ejecutar fastfetch **solo en la primera ventana de Kitty**. Las ventanas siguientes no lo muestran, y si se cierra la que lo ejecutó, la próxima vuelve a mostrarlo.
 
 ```bash
 cat conf/zsh/zshconf >> ~/.zshrc
 ```
 
-O agrega el bloque directamente al final de tu `~/.zshrc`:
+<details>
+<summary><b>📄 Ver el bloque completo</b></summary>
+
+<br>
 
 ```zsh
 # Run fastfetch only in the first Kitty terminal; resets when that terminal closes
@@ -157,36 +180,63 @@ if [[ -n "$KITTY_WINDOW_ID" ]]; then
 fi
 ```
 
-### Cómo funciona
+</details>
+
+### 🔍 Cómo funciona
 
 | Paso | Qué hace |
-|------|----------|
-| `$KITTY_WINDOW_ID` | Solo se activa en Kitty; VSCode, GNOME Terminal, etc. quedan excluidos. |
-| Lock file | Guarda el PID del shell que corrió fastfetch en `/tmp/.fastfetch_shown_kitty`. |
-| `kill -0 <pid>` | Verifica si ese shell sigue vivo sin matarlo. |
-| PID muerto | El lock se borra y la próxima terminal corre fastfetch. |
-| PID vivo | La terminal original sigue abierta; no se repite fastfetch. |
+|---|---|
+| `$KITTY_WINDOW_ID` | Solo se activa en Kitty; VSCode, GNOME Terminal, etc. quedan excluidos |
+| Lock file | Guarda el PID del shell que corrió fastfetch en `/tmp/.fastfetch_shown_kitty` |
+| `kill -0 <pid>` | Comprueba si ese shell sigue vivo sin matarlo |
+| PID muerto | Se borra el lock y la próxima terminal corre fastfetch |
+| PID vivo | La terminal original sigue abierta; no se repite fastfetch |
 
 ---
 
-## miku-login (tema SDDM)
-![example](./docs/capturas/miku-login.png)
+## 💙 miku-login (tema SDDM)
 
-Tema de login para SDDM (Qt6) con panel lateral izquierdo (reloj, fecha, selector de usuario, contraseña y sesión) y fondo ilustrado (`miku-login/`).
+![miku-login](./docs/capturas/miku-login.png)
 
-### Instalación
+Tema de login para SDDM (Qt6) con panel lateral izquierdo (reloj, fecha, selector de usuario, contraseña y sesión) y fondo ilustrado. Vive en `miku-login/`.
 
-El tema **no** se instala con el `./install.sh` principal. Usa el script propio, que por defecto solo copia el tema a `/usr/share/sddm/themes/miku-login` sin activarlo:
+El tema **no** se instala con el `./install.sh` principal; tiene su propio script, que por defecto solo copia el tema a `/usr/share/sddm/themes/miku-login` sin activarlo:
 
 ```bash
 ./miku-login/install.sh            # solo copia el tema
 ./miku-login/install.sh --test     # previsualiza en una ventana
-./miku-login/install.sh --enable   # copia y activa (backup del conf previo)
+./miku-login/install.sh --enable   # copia y activa (con backup del conf previo)
 ./miku-login/install.sh --disable  # vuelve al tema anterior
 ```
 
 ---
 
-## HyprKWin (tiling para KWin)
+## 🪟 HyprKWin (tiling para KWin)
 
-Script de tiling para KDE Plasma 6 inspirado en Hyprland (`hyprkwin/`). Se instala con `./install.sh` o solo él con `./install.sh --hyprkwin`. Atajos y comandos de instalación manual: [docs/comandos.md](./docs/comandos.md).
+![tiling](./docs/capturas/tiling.png)
+
+Script de tiling para **KDE Plasma 6** inspirado en Hyprland (`hyprkwin/`). Las ventanas se acomodan solas en mosaico, con gaps y proporciones que se ajustan arrastrando los bordes.
+
+```bash
+./install.sh --hyprkwin
+```
+
+### ⌨️ Atajos principales
+
+| Atajo | Acción |
+|---|---|
+| `Meta+Ctrl+←↑↓→` | Mover el foco |
+| `Meta+←↑↓→` | Intercambiar ventana con la vecina |
+| `Meta+Ctrl+V` | Alternar ventana flotante |
+| `Meta+Shift+T` | Activar/desactivar el tiling |
+| `Meta+Ctrl+R` | Reorganizar las ventanas |
+
+📖 Lista completa de atajos, ratón e instalación manual en [docs/comandos.md](./docs/comandos.md).
+
+---
+
+<div align="center">
+
+Hecho con 💙 por <b>Cristian Yancis</b> · Licencia [MIT](./LICENSE)
+
+</div>

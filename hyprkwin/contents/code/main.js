@@ -9,6 +9,10 @@ const CFG = {
     maxTiled: 16,
     // tamaño (fracción del área) de una ventana al pasar a flotante; se centra
     floatSize: 0.8,
+    // true: oculta la barra de título y los bordes de las ventanas tileadas (más limpio, pero sin
+    // bordes no se puede redimensionar desde ellos; usa Meta+clic derecho); false: conserva
+    // decoración y se redimensiona arrastrando los bordes
+    hideTitlebar: false,
     // clases (resourceClass) que nunca se tilean
     ignore: ["plasmashell", "org.kde.plasmashell", "krunner", "org.kde.krunner", "org.kde.polkit-kde-authentication-agent-1",
              "kruler", "spectacle", "xwaylandvideobridge"],
@@ -172,7 +176,7 @@ function retile(skip) {
                 now.add(w);
                 if (w === skip) return;
                 // oculta la barra de título (solo si la ventana tiene decoración del servidor)
-                if (!w.noBorder) { w.noBorder = true; hidden.add(w); }
+                if (CFG.hideTitlebar && !w.noBorder) { w.noBorder = true; hidden.add(w); }
                 const frame = { x: r.x + i, y: r.y + i, width: r.width - 2 * i, height: r.height - 2 * i };
                 w.frameGeometry = frame;
                 info.set(w, { frame: frame, rect: r, meta: lay.meta[idx] });

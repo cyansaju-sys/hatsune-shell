@@ -4,7 +4,7 @@ personalización de la terminal
 
 ## Instalación
 
-Clona el repositorio y ejecuta `install.sh`. El script copia `fastfetch` y `kitty` a `~/.config/`, haciendo backup de cualquier configuración existente antes de sobrescribirla, e instala el script de tiling `hyprkwin` si hay KDE Plasma 6.
+Clona el repositorio y ejecuta `install.sh`. El script copia `fastfetch` y `kitty` a `~/.config/`, haciendo backup de cualquier configuración existente antes de sobrescribirla, e instala el script de tiling `hyprkwin` si hay KDE Plasma 6. Con `./install.sh --hyprkwin` instala solo HyprKWin y no toca `fastfetch` ni `kitty`.
 
 ```bash
 git clone https://github.com/cyansaju-sys/config_linux.git && cd config_linux && ./install.sh
@@ -189,4 +189,4 @@ El tema **no** se instala con el `./install.sh` principal. Usa el script propio,
 
 ## HyprKWin (tiling para KWin)
 
-Script de tiling para KDE Plasma 6 inspirado en Hyprland (`hyprkwin/`). Se instala con `./install.sh`. Atajos y comandos de instalación manual: [docs/comandos.md](./docs/comandos.md).
+Script de tiling para KDE Plasma 6 inspirado en Hyprland (`hyprkwin/`). Se instala con `./install.sh` o solo él con `./install.sh --hyprkwin`. Atajos y comandos de instalación manual: [docs/comandos.md](./docs/comandos.md).

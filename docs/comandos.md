@@ -3,7 +3,8 @@
 ## Instalación / actualización
 
 ```bash
-./install.sh
+./install.sh             # instala todo (fastfetch, kitty y HyprKWin)
+./install.sh --hyprkwin  # solo HyprKWin; no toca fastfetch ni kitty
 ```
 
 Hace lo siguiente:

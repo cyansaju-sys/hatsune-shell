@@ -18,6 +18,11 @@ kwriteconfig6 --file kwinrc --group Plugins --key hyprkwinEnabled true
 # Foco que sigue al ratón (1); 0 = clic para enfocar
 kwriteconfig6 --file kwinrc --group Windows --key FocusPolicy 1
 
+# Meta+clic izq. = mover, Meta+clic der. = redimensionar (las ventanas tileadas no tienen bordes)
+kwriteconfig6 --file kwinrc --group MouseBindings --key CommandAllKey Meta
+kwriteconfig6 --file kwinrc --group MouseBindings --key CommandAll1 Move
+kwriteconfig6 --file kwinrc --group MouseBindings --key CommandAll3 Resize
+
 # Recargar KWin
 qdbus6 org.kde.KWin /KWin reconfigure
 ```
@@ -39,3 +44,5 @@ qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.start
 | `Meta+Ctrl+M` | Minimizar la ventana activa |
 | `Meta+Ctrl+Shift+M` | Restaurar la última ventana minimizada |
 | `Meta+Ctrl+R` | Reorganizar (retile) las ventanas |
+| `Meta`+arrastrar clic izq. | Mover la ventana (las vecinas se reordenan al soltar) |
+| `Meta`+arrastrar clic der. | Redimensionar la ventana; las vecinas ceden o ganan espacio en vivo |

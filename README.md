@@ -169,6 +169,24 @@ fi
 
 ---
 
+## miku-login (tema SDDM)
+![example](./docs/capturas/miku-login.png)
+
+Tema de login para SDDM (Qt6) con panel lateral izquierdo (reloj, fecha, selector de usuario, contraseña y sesión) y fondo ilustrado (`miku-login/`).
+
+### Instalación
+
+El tema **no** se instala con el `./install.sh` principal. Usa el script propio, que por defecto solo copia el tema a `/usr/share/sddm/themes/miku-login` sin activarlo:
+
+```bash
+./miku-login/install.sh            # solo copia el tema
+./miku-login/install.sh --test     # previsualiza en una ventana
+./miku-login/install.sh --enable   # copia y activa (backup del conf previo)
+./miku-login/install.sh --disable  # vuelve al tema anterior
+```
+
+---
+
 ## HyprKWin (tiling para KWin)
 
 Script de tiling para KDE Plasma 6 inspirado en Hyprland (`hyprkwin/`). Se instala con `./install.sh`. Atajos y comandos de instalación manual: [docs/comandos.md](./docs/comandos.md).

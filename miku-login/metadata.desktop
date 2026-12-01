@@ -1,0 +1,13 @@
+[SddmGreeterTheme]
+Name=Miku Login
+Description=Login con panel lateral izquierdo, reloj, lista de usuarios y botones de energía
+Author=Cristian Yancis
+License=MIT
+Type=sddm-theme
+Version=1.0
+Screenshot=
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=miku-login
+Theme-API=2.0
+QtVersion=6

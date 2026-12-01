@@ -25,6 +25,10 @@ if command -v kpackagetool6 &>/dev/null; then
   kwriteconfig6 --file kwinrc --group Plugins --key hyprkwinEnabled true
   # foco que sigue al ratón (follow_mouse de Hyprland); 0 = clic para enfocar
   kwriteconfig6 --file kwinrc --group Windows --key FocusPolicy 1
+  # sin barra ni bordes no hay dónde agarrar la ventana: Meta+clic izq. mueve, Meta+clic der. redimensiona (como Hyprland)
+  kwriteconfig6 --file kwinrc --group MouseBindings --key CommandAllKey Meta
+  kwriteconfig6 --file kwinrc --group MouseBindings --key CommandAll1 Move
+  kwriteconfig6 --file kwinrc --group MouseBindings --key CommandAll3 Resize
   qdbus6 org.kde.KWin /KWin reconfigure
   echo "Instalado HyprKWin. Si no ves cambios: cierra sesión o recarga con 'qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.start'"
 else

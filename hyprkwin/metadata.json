@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "hyprkwin",
+        "Name": "HyprKWin",
+        "Description": "Tiling dinámico estilo Hyprland (dwindle) para KWin",
+        "Authors": [{ "Name": "cyansaju" }],
+        "License": "MIT",
+        "Version": "0.1"
+    },
+    "KPackageStructure": "KWin/Script",
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

@@ -1,0 +1,41 @@
+# HyprKWin – Comandos
+
+## Instalación / actualización
+
+```bash
+./install.sh
+```
+
+Hace lo siguiente:
+
+```bash
+# Instalar (o actualizar si ya existe) el script de KWin
+kpackagetool6 --type KWin/Script -i hyprkwin || kpackagetool6 --type KWin/Script -u hyprkwin
+
+# Activar el script
+kwriteconfig6 --file kwinrc --group Plugins --key hyprkwinEnabled true
+
+# Foco que sigue al ratón (1); 0 = clic para enfocar
+kwriteconfig6 --file kwinrc --group Windows --key FocusPolicy 1
+
+# Recargar KWin
+qdbus6 org.kde.KWin /KWin reconfigure
+```
+
+Si no ves cambios, cierra sesión o recarga el script:
+
+```bash
+qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.start
+```
+
+## Atajos de teclado
+
+| Atajo | Acción |
+|---|---|
+| `Meta+Ctrl+←` / `→` / `↑` / `↓` | Mover el foco en esa dirección |
+| `Meta+←` / `→` / `↑` / `↓` | Intercambiar la ventana con la vecina en esa dirección |
+| `Meta+Ctrl+V` | Alternar ventana flotante |
+| `Meta+Shift+T` | Activar/desactivar el tiling |
+| `Meta+Ctrl+M` | Minimizar la ventana activa |
+| `Meta+Ctrl+Shift+M` | Restaurar la última ventana minimizada |
+| `Meta+Ctrl+R` | Reorganizar (retile) las ventanas |

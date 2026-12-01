@@ -4,14 +4,14 @@ personalización de la terminal
 
 ## Instalación
 
-Clona el repositorio y ejecuta `install.sh`. El script copia `fastfetch` y `kitty` a `~/.config/`, haciendo backup de cualquier configuración existente antes de sobrescribirla.
+Clona el repositorio y ejecuta `install.sh`. El script copia `fastfetch` y `kitty` a `~/.config/`, haciendo backup de cualquier configuración existente antes de sobrescribirla, e instala el script de tiling `hyprkwin` si hay KDE Plasma 6.
 
 ```bash
 git clone https://github.com/cyansaju-sys/config_linux.git && cd config_linux && ./install.sh
 ```
 
 ## fastfetch
-![example](./exaple/fastfetch.png)
+![example](./docs/capturas/fastfetch.png)
 Muestra información del sistema al abrir la terminal. Usa imagen personalizada (Miku) renderizada con el protocolo gráfico de Kitty.
 
 ### Dependencias
@@ -35,7 +35,7 @@ Incluida en `./install.sh` (ver [Instalación](#instalación)). Para instalarla 
 ```bash
 mkdir -p ~/.config/fastfetch
 # copiar el directorio fastfetch
-cp -r .conf/fastfetch ~/.config/fastfetch
+cp -r conf/fastfetch ~/.config/fastfetch
 ```
 
 ### Módulos que muestra
@@ -63,7 +63,7 @@ cp -r .conf/fastfetch ~/.config/fastfetch
 ---
 
 ## kitty
-![example](./exaple/kitty.png)
+![example](./docs/capturas/kitty.png)
 
 Terminal emulador con soporte de GPU, protocolo gráfico, pestañas y alta personalización.
 
@@ -92,7 +92,7 @@ Incluida en `./install.sh` (ver [Instalación](#instalación)). Para instalarla 
 ```bash
 mkdir -p ~/.config/kitty
 # copiar el directorio kitty
-cp -r .conf/kitty ~/.config/kitty
+cp -r conf/kitty ~/.config/kitty
 ```
 
 ### Configuración principal (`kitty.conf`)
@@ -127,14 +127,14 @@ cp -r .conf/kitty ~/.config/kitty
 ---
 
 ## zsh
-![example](./exaple/zshconf.png)
+![example](./docs/capturas/zshconf.png)
 
 Configuración de `~/.zshrc` para ejecutar fastfetch **solo en la primera ventana de Kitty**. Las ventanas siguientes no lo muestran, y si se cierra la que lo ejecutó, la próxima ventana vuelve a mostrarlo.
 
 ### Instalación
 
 ```bash
-cp .zshrc ~/.zshrc
+cat conf/zsh/zshconf >> ~/.zshrc
 ```
 
 O agrega el bloque directamente al final de tu `~/.zshrc`:
@@ -151,6 +151,7 @@ if [[ -n "$KITTY_WINDOW_ID" ]]; then
   if [[ ! -f "$_fastfetch_lock" ]]; then
     echo "$$" > "$_fastfetch_lock"
     fastfetch
+    echo
   fi
   unset _fastfetch_lock
 fi
@@ -165,3 +166,9 @@ fi
 | `kill -0 <pid>` | Verifica si ese shell sigue vivo sin matarlo. |
 | PID muerto | El lock se borra y la próxima terminal corre fastfetch. |
 | PID vivo | La terminal original sigue abierta; no se repite fastfetch. |
+
+---
+
+## HyprKWin (tiling para KWin)
+
+Script de tiling para KDE Plasma 6 inspirado en Hyprland (`hyprkwin/`). Se instala con `./install.sh`. Atajos y comandos de instalación manual: [docs/comandos.md](./docs/comandos.md).

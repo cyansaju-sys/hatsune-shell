@@ -6,6 +6,7 @@ CONFIG_DIR="$HOME/.config"
 
 mkdir -p "$CONFIG_DIR"
 
+# --- fastfetch y kitty ---
 for app in fastfetch kitty; do
   target="$CONFIG_DIR/$app"
   if [[ -e "$target" ]]; then
@@ -16,3 +17,16 @@ for app in fastfetch kitty; do
   cp -r "$SCRIPT_DIR/conf/$app" "$target"
   echo "Instalado $app en $target"
 done
+
+# --- HyprKWin (tiling para KWin); solo si hay KDE Plasma 6 ---
+if command -v kpackagetool6 &>/dev/null; then
+  kpackagetool6 --type KWin/Script -i "$SCRIPT_DIR/hyprkwin" 2>/dev/null \
+    || kpackagetool6 --type KWin/Script -u "$SCRIPT_DIR/hyprkwin"
+  kwriteconfig6 --file kwinrc --group Plugins --key hyprkwinEnabled true
+  # foco que sigue al ratón (follow_mouse de Hyprland); 0 = clic para enfocar
+  kwriteconfig6 --file kwinrc --group Windows --key FocusPolicy 1
+  qdbus6 org.kde.KWin /KWin reconfigure
+  echo "Instalado HyprKWin. Si no ves cambios: cierra sesión o recarga con 'qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.start'"
+else
+  echo "kpackagetool6 no encontrado: se omite HyprKWin"
+fi

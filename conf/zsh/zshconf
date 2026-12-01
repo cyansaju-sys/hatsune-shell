@@ -9,6 +9,7 @@ if [[ "$TERM" == "xterm-kitty" && -n "$KITTY_WINDOW_ID" ]]; then
   if [[ ! -f "$_fastfetch_lock" ]]; then
     echo "$$" > "$_fastfetch_lock"
     fastfetch
+    echo
   fi
   unset _fastfetch_lock
 fi

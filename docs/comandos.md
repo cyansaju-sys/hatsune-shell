@@ -11,7 +11,7 @@ Hace lo siguiente:
 
 ```bash
 # Instalar (o actualizar si ya existe) el script de KWin
-kpackagetool6 --type KWin/Script -i src/hyprkwin || kpackagetool6 --type KWin/Script -u src/hyprkwin
+kpackagetool6 --type KWin/Script -i src/kwin/hyprkwin || kpackagetool6 --type KWin/Script -u src/kwin/hyprkwin
 
 # Activar el script
 kwriteconfig6 --file kwinrc --group Plugins --key hyprkwinEnabled true

@@ -20,8 +20,10 @@
 [HyprKWin](#-hyprkwin-tiling-para-kwin) ·
 [Centro de control](#%EF%B8%8F-centro-de-control) ·
 [Lanzador](#-lanzador-de-aplicaciones) ·
+[Buscador](#-buscador) ·
 [Reproductor](#-reproductor) ·
-[Calendario](#-calendario)
+[Calendario](#-calendario) ·
+[Monitor](#-monitor-del-sistema)
 
 </div>
 
@@ -274,6 +276,23 @@ Widget para **KDE Plasma 6** (`src/widgets/launcher/`) con el mismo fondo negro 
 
 ---
 
+## 🔍 Buscador
+
+Widget para **KDE Plasma 6** (`src/widgets/runner/`) que sustituye a KRunner por un buscador al estilo de los de Hyprland (rofi): centrado, opaco y sin oscurecer la pantalla, con borde con el acento y manejado con el teclado. No ocupa sitio en el panel.
+
+- **`Alt+Espacio`, `Alt+F2` o la tecla Buscar** (los atajos de KRunner): abren y cierran. Sin escribir muestra todas las apps; al escribir, apps, archivos, atajos y demás resultados de KRunner, cada uno con su categoría.
+- **Teclado:** ↑ ↓ (o `Tab`, `Ctrl+J`/`K`, `Ctrl+N`/`P`) para elegir, Enter para abrir y `Esc` para cerrar. Un clic fuera también cierra.
+
+```bash
+./src/widgets/runner/install.sh             # solo instala el widget
+./src/widgets/runner/install.sh --panel     # además desactiva KRunner y lo sustituye
+./src/widgets/runner/install.sh --restore   # vuelve a KRunner
+```
+
+`--panel` desactiva el servicio de KRunner y le quita sus atajos (incluido `Alt+Mayús+F2`, ejecutar el portapapeles, que el buscador no tiene), reinicia `plasmashell` y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
 ## 🎵 Reproductor
 
 Widget para **KDE Plasma 6** (`src/widgets/player/`) para lo que esté sonando (Spotify, navegador, reproductores…), con el mismo fondo negro y acento que los demás.
@@ -305,6 +324,23 @@ Widget para **KDE Plasma 6** (`src/widgets/calendar/`) con el mismo fondo negro 
 ```
 
 `--panel` quita el reloj digital del panel superior, pone este en su sitio y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
+## 📊 Monitor del sistema
+
+Widget para **KDE Plasma 6** (`src/widgets/monitor/`) con el mismo fondo negro y acento que los demás.
+
+- **Panel:** memoria usada y uso de la GPU, sin fondo; clic para abrir el monitor.
+- **Monitor:** tarjetas plegables de temperatura, ventilador, memoria, procesador, batería, sistema, red, almacenamiento y GPU. Las de lo que el equipo no tenga (ventilador, batería) se ocultan.
+- **Accesos:** monitor del sistema, información del equipo y pin para dejarlo abierto.
+
+```bash
+./src/widgets/monitor/install.sh           # solo instala el widget
+./src/widgets/monitor/install.sh --panel   # además lo coloca en el panel superior
+```
+
+`--panel` quita KVitals y pone este en su sitio (si no estaba, lo añade) y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
 
 ---
 

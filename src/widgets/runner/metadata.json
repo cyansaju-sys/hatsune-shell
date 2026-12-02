@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Id": "hatsune.runner",
+        "Name": "Hatsune Runner",
+        "Description": "Buscador centrado al estilo Hyprland, en lugar de KRunner",
+        "Icon": "search-symbolic",
+        "Category": "Application Launchers",
+        "Authors": [{ "Name": "cyansaju" }],
+        "License": "MIT",
+        "Version": "0.1"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

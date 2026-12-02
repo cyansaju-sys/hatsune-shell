@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "hatsune.monitor",
+        "Name": "Hatsune Monitor",
+        "Description": "Monitor del sistema con los colores del panel",
+        "Icon": "utilities-system-monitor",
+        "Authors": [{ "Name": "cyansaju" }],
+        "License": "MIT",
+        "Version": "0.1"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

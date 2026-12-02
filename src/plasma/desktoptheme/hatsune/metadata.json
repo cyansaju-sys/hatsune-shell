@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "kde-artists@kde.org",
+                "Name": "KDE Visual Design Group"
+            }
+        ],
+        "Category": "",
+        "Description": "Hatsune, basado en Breeze del KDE VDG",
+        "EnabledByDefault": true,
+        "Id": "hatsune",
+        "License": "LGPL",
+        "Name": "Hatsune",
+        "Version": "6.30.0",
+        "Website": "https://www.kde.org/"
+    },
+    "X-Plasma-API": "5.0"
+}

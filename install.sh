@@ -26,6 +26,16 @@ if [[ $ONLY != hyprkwin ]]; then
     cp -r "$SCRIPT_DIR/src/terminal/$app" "$target"
     echo "Instalado $app en $target"
   done
+
+  # --- iconos Fluent (los usa el tema Hatsune); se instalan desde AUR, no se guardan en el repo ---
+  if [[ -d "$HOME/.local/share/icons/Fluent" || -d /usr/share/icons/Fluent ]]; then
+    echo "Iconos Fluent ya instalados"
+  elif helper=$(command -v yay || command -v paru); then
+    "$helper" -S --needed fluent-icon-theme-git \
+      || echo "No se pudieron instalar los iconos Fluent; se continúa sin ellos" >&2
+  else
+    echo "Sin yay ni paru: instala los iconos desde https://github.com/vinceliuice/Fluent-icon-theme" >&2
+  fi
 fi
 
 # --- HyprKWin (tiling para KWin); solo si hay KDE Plasma 6 ---

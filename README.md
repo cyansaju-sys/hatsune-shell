@@ -39,8 +39,8 @@ git clone https://github.com/cyansaju-sys/hatsune-shell.git && cd hatsune-shell 
 
 | Comando | Qué hace |
 |---|---|
-| `./install.sh` | Copia `fastfetch` y `kitty` a `~/.config/` (con backup de lo existente) e instala `hyprkwin` si hay KDE Plasma 6 |
-| `./install.sh --hyprkwin` | Instala **solo** HyprKWin; no toca `fastfetch` ni `kitty` |
+| `./install.sh` | Copia `fastfetch` y `kitty` a `~/.config/` (con backup de lo existente), instala los iconos Fluent (AUR) si faltan e instala `hyprkwin` si hay KDE Plasma 6 |
+| `./install.sh --hyprkwin` | Instala **solo** HyprKWin; no toca `fastfetch`, `kitty` ni los iconos |
 
 > 🛡️ Antes de sobrescribir, el script guarda tu configuración actual como `<carpeta>.bak.<fecha>`.
 
@@ -266,6 +266,7 @@ Widget para **KDE Plasma 6** (`src/widgets/launcher/`) con el mismo fondo negro 
 - **Búsqueda:** escribe para buscar apps, archivos y más; ↑ ↓ para elegir y Enter para abrir.
 - **Favoritos y Todas las apps:** tarjetas o lista (`Tab` cambia de vista, clic derecho añade o quita de favoritos).
 - **Sesión:** bloquear, suspender, cerrar sesión, reiniciar y apagar.
+- **Clic derecho en el icono:** «Editar aplicaciones…» abre el editor de menús de KDE.
 
 ```bash
 ./src/widgets/launcher/install.sh           # solo instala el widget

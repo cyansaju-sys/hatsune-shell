@@ -1,5 +1,6 @@
 import QtQuick
 import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.kicker as Kicker
 
@@ -37,6 +38,19 @@ PlasmoidItem {
     fullRepresentation: Panel {}
 
     onExpandedChanged: if (!root.expanded) query = ""
+
+    // Menú de clic derecho sobre el icono del panel
+    Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: "Editar aplicaciones…"
+            icon.name: "kmenuedit"
+            onTriggered: processRunner.runMenuEditor()
+        }
+    ]
+
+    Kicker.ProcessRunner {
+        id: processRunner
+    }
 
     Kicker.RootModel {
         id: rootModel

@@ -63,8 +63,7 @@ Card {
             tip: "Notificaciones (apagado = no molestar)"
             checked: !NotificationManager.Server.inhibited
             hasMenu: true
-            // El mismo atajo del applet de notificaciones
-            onClicked: root.run("qdbus6 org.kde.kglobalaccel /component/plasmashell org.kde.kglobalaccel.Component.invokeShortcut 'toggle do not disturb'")
+            onClicked: root.toggleDnd()
             onMenu: root.view = "notifications"
         }
         Tile {

@@ -1,16 +1,14 @@
 import QtQuick
 import org.kde.plasma.plasmoid
 
-// Oculta la bandeja del sistema del mismo panel, porque sus apps ya salen en este widget.
-// Sigue cargada: de ella dependen las notificaciones y el portapapeles. En el modo de
-// edición del panel vuelve a verse.
+// La bandeja del sistema no hace falta, pero si el panel tiene una se oculta porque sus apps
+// ya salen en este widget. En el modo de edición del panel vuelve a verse.
 Item {
     id: hider
 
     // Elemento de este widget desde el que buscar el panel
     required property Item origin
     property var tray: null
-    property int attempts: 0
 
     function find() {
         let container = origin;
@@ -26,15 +24,13 @@ Item {
         }
     }
 
-    // El panel crea los widgets poco a poco al arrancar
+    // El panel crea los widgets poco a poco al arrancar, y la bandeja puede añadirse después
     Timer {
-        interval: 1000
+        interval: 3000
         repeat: true
-        running: hider.tray === null && hider.attempts < 30
-        onTriggered: {
-            hider.attempts++;
-            hider.find();
-        }
+        running: hider.tray === null
+        triggeredOnStart: true
+        onTriggered: hider.find()
     }
 
     Binding {

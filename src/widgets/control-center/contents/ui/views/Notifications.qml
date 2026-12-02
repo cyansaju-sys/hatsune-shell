@@ -25,7 +25,7 @@ ColumnLayout {
         }
         Switch {
             checked: NotificationManager.Server.inhibited
-            onClicked: root.run("qdbus6 org.kde.kglobalaccel /component/plasmashell org.kde.kglobalaccel.Component.invokeShortcut 'toggle do not disturb'")
+            onClicked: root.toggleDnd()
         }
         TextButton {
             text: "Borrar todo"
@@ -42,15 +42,13 @@ ColumnLayout {
         model: history
         placeholder: "Sin notificaciones"
 
-        delegate: ListRow {
+        delegate: NotificationCard {
             required property int index
             required property var model
 
             width: ListView.view.width
-            icon: model.applicationIconName || "notifications-symbolic"
-            title: model.summary || model.applicationName || ""
-            subtitle: String(model.body ?? "").replace(/<[^>]*>/g, "")
-            closable: true
+            entry: model
+            critical: model.urgency === NotificationManager.Notifications.CriticalUrgency
             onClosed: history.close(history.index(index, 0))
             onClicked: {
                 if (model.hasDefaultAction) {

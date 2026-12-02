@@ -44,8 +44,9 @@ PlasmoidItem {
     }
 
     preferredRepresentation: compactRepresentation
-    // Sin nada que mostrar, el panel no reserva hueco destacado
-    Plasmoid.status: available ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.PassiveStatus
+    // Sin nada que mostrar, el panel oculta el widget (en modo de edición sigue visible)
+    Plasmoid.status: available ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.HiddenStatus
+    onAvailableChanged: if (!available) expanded = false
     toolTipMainText: available ? player.track : "Reproductor"
     toolTipSubText: available ? (player.artist ?? "") : ""
 

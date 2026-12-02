@@ -8,9 +8,10 @@ import "components"
 MouseArea {
     id: compact
 
-    Layout.minimumWidth: 310
-    Layout.preferredWidth: 310
-    Layout.maximumWidth: 310
+    Layout.minimumWidth: root.available ? 310 : 0
+    Layout.preferredWidth: Layout.minimumWidth
+    Layout.maximumWidth: Layout.minimumWidth
+    visible: root.available
 
     // Se recuerda al pulsar: el popup ya se cierra solo al perder el foco
     property bool wasExpanded: false
@@ -56,7 +57,7 @@ MouseArea {
 
                 readonly property string text: root.available
                     ? [root.player.artist, root.player.track].filter(Boolean).join(" — ")
-                    : "Nada reproduciéndose"
+                    : ""
                 readonly property bool overflows: first.implicitWidth > width
                 readonly property real step: first.implicitWidth + 40
 

@@ -37,7 +37,7 @@ Card {
         }
 
         Shortcut { icon: "krunner"; tip: "Buscar"; onClicked: root.launch("qdbus6 org.kde.krunner /App org.kde.krunner.App.display") }
-        Shortcut { icon: "color-picker"; tip: "Selector de color"; onClicked: root.launch("sh -c 'sleep 0.4; c=$(qdbus6 --literal org.kde.KWin /ColorPicker org.kde.kwin.ColorPicker.pick | grep -oE \"[0-9]+\" | tail -1); [ -n \"$c\" ] && h=$(printf \"#%06X\" $((c & 0xFFFFFF))) && qdbus6 org.kde.plasmashell /klipper org.kde.klipper.klipper.setClipboardContents \"$h\" && notify-send \"Color copiado\" \"$h\"'") }
+        Shortcut { icon: "color-picker"; tip: "Selector de color"; onClicked: root.pickColor() }
         Shortcut { icon: "spectacle"; tip: "Captura de región"; onClicked: root.launch("sh -c 'sleep 0.4; spectacle -r'") }
         Shortcut { icon: "media-record"; tip: "Grabar región"; onClicked: root.launch("sh -c 'sleep 0.4; spectacle -R region'") }
         Shortcut { icon: "list-add-symbolic"; colorful: false; tip: "Añadir o quitar apps"; onClicked: root.view = "shortcuts" }

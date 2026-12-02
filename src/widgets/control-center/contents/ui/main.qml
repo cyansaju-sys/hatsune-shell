@@ -1,6 +1,7 @@
 import QtQuick
 import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
+import org.kde.notificationmanager as NotificationManager
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kcmutils as KCMUtils
 
@@ -47,6 +48,57 @@ PlasmoidItem {
     Plasmoid.onActivated: view = "clipboard"
 
     onExpandedChanged: if (!root.expanded) view = "home"
+
+    // Portapapeles y avisos propios, para no depender de la bandeja. Cada uno se carga aparte:
+    // si Plasma cambia por dentro, solo falla esa parte.
+    Loader {
+        source: "services/Clipboard.qml"
+    }
+    Loader {
+        source: "services/NotificationPopups.qml"
+    }
+
+    // La informa HideTray. Con bandeja, los avisos y "No molestar" los lleva Plasma
+    property bool trayPresent: false
+
+    function toggleDnd() {
+        if (trayPresent) {
+            run("qdbus6 org.kde.kglobalaccel /component/plasmashell org.kde.kglobalaccel.Component.invokeShortcut 'toggle do not disturb'");
+        } else {
+            NotificationManager.Server.inhibited = !NotificationManager.Server.inhibited;
+        }
+    }
+
+    // Selector de color de KWin. Copia por el portapapeles de Qt (sin bandeja no existe la
+    // interfaz D-Bus de Klipper) y avisa con el código
+    function pickColor() {
+        expanded = false;
+        picker.connectSource("sh -c 'sleep 0.4; qdbus6 --literal org.kde.KWin /ColorPicker org.kde.kwin.ColorPicker.pick' # " + Date.now());
+    }
+
+    P5Support.DataSource {
+        id: picker
+        engine: "executable"
+        onNewData: (source, data) => {
+            disconnectSource(source);
+            const numbers = String(data.stdout).match(/\d+/g);
+            if (data["exit code"] !== 0 || !numbers) {
+                return;
+            }
+            const rgb = Number(numbers[numbers.length - 1]) & 0xffffff;
+            const hex = "#" + rgb.toString(16).padStart(6, "0").toUpperCase();
+            clipboardHelper.text = hex;
+            clipboardHelper.selectAll();
+            clipboardHelper.copy();
+            root.run("busctl --user call org.freedesktop.Notifications /org/freedesktop/Notifications "
+                + "org.freedesktop.Notifications Notify 'susssasa{sv}i' Hatsune 0 color-picker 'Color elegido' '" + hex + "' 0 0 8000");
+        }
+    }
+
+    TextEdit {
+        id: clipboardHelper
+        visible: false
+    }
 
     function run(command) {
         // El motor "executable" ignora una fuente ya conectada: el comentario la hace única

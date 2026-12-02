@@ -1,6 +1,6 @@
 // Se ejecuta dentro de plasmashell (install.sh --panel).
-// En el panel superior: quita los widgets que el centro de control sustituye y añade
-// la bandeja del sistema (apps en segundo plano) y el centro de control.
+// En el panel superior quita los widgets que el centro de control sustituye y lo añade.
+// No necesita la bandeja del sistema.
 const replaced = ["local.laetum.controlcenter", "KdeControlStation", "org.kde.plasma.clipboard",
                   "org.kde.plasma.notifications", "hatsune.controlcenter"];
 const top = panels().filter(p => p.location === "top");
@@ -17,12 +17,6 @@ for (const panel of top) {
         }
     }
 
-    let tray = panel.widgets().find(w => w.type === "org.kde.plasma.systemtray");
-    if (!tray) {
-        tray = panel.addWidget("org.kde.plasma.systemtray");
-    }
-
     panel.addWidget("hatsune.controlcenter").globalShortcut = "Meta+V";
-    // install.sh usa estos identificadores para configurar la bandeja
-    print("TRAY " + panel.id + " " + tray.id + "\n");
+    print("OK\n");
 }

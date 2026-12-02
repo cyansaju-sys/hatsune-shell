@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "hatsune.player",
+        "Name": "Hatsune Player",
+        "Description": "Reproductor de música con los colores del panel",
+        "Icon": "media-playback-start-symbolic",
+        "Authors": [{ "Name": "cyansaju" }],
+        "License": "MIT",
+        "Version": "0.1"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

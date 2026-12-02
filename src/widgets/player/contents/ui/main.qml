@@ -1,0 +1,58 @@
+import QtQuick
+import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
+import org.kde.kirigami as Kirigami
+import org.kde.plasma.private.mpris as Mpris
+
+PlasmoidItem {
+    id: root
+
+    // Mismos colores que el centro de control y el lanzador: fondo negro y acento del esquema
+    Kirigami.Theme.inherit: false
+    Kirigami.Theme.colorSet: Kirigami.Theme.View
+
+    readonly property color bg: "#000000"
+    readonly property color fg: Kirigami.Theme.textColor
+    readonly property color accent: Kirigami.Theme.highlightColor
+    // Iconos sobre el acento. Casi negro: con #000000 puro Kirigami.Icon podría no teñirlos
+    readonly property color accentText: "#050505"
+    readonly property color card: mix(fg, 0.08)
+    readonly property color raised: mix(fg, 0.17)
+    readonly property color dim: mix(fg, 0.65)
+    readonly property color selected: mix(accent, 0.28)
+
+    function mix(color, amount) {
+        return Qt.tint(bg, Qt.alpha(color, amount));
+    }
+
+    // Lo que está sonando (Spotify, navegador…), a través de MPRIS
+    readonly property alias players: mpris
+    readonly property var player: mpris.currentPlayer
+    readonly property bool available: (player?.track ?? "") !== ""
+    readonly property bool playing: player?.playbackStatus === Mpris.PlaybackStatus.Playing
+
+    // Con la letra abierta se refresca más a menudo
+    property bool lyricsOpen: false
+
+    // La posición no se notifica sola: se pide mientras suena (barra de progreso y letra)
+    Timer {
+        interval: root.expanded && root.lyricsOpen ? 500 : 1000
+        repeat: true
+        triggeredOnStart: true
+        running: root.playing
+        onTriggered: root.player?.updatePosition()
+    }
+
+    preferredRepresentation: compactRepresentation
+    // Sin nada que mostrar, el panel no reserva hueco destacado
+    Plasmoid.status: available ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.PassiveStatus
+    toolTipMainText: available ? player.track : "Reproductor"
+    toolTipSubText: available ? (player.artist ?? "") : ""
+
+    compactRepresentation: Compact {}
+    fullRepresentation: Panel {}
+
+    Mpris.Mpris2Model {
+        id: mpris
+    }
+}

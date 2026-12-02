@@ -1,0 +1,67 @@
+import QtQuick
+import org.kde.plasma.plasmoid
+import org.kde.kirigami as Kirigami
+import org.kde.plasma.private.kicker as Kicker
+
+PlasmoidItem {
+    id: root
+
+    // Los mismos colores que el centro de control: negro como el panel y el acento del esquema
+    Kirigami.Theme.inherit: false
+    Kirigami.Theme.colorSet: Kirigami.Theme.View
+
+    readonly property color bg: "#000000"
+    readonly property color fg: Kirigami.Theme.textColor
+    readonly property color accent: Kirigami.Theme.highlightColor
+    readonly property color accentText: "#050505"
+    readonly property color alert: Kirigami.Theme.negativeTextColor
+    readonly property color card: mix(fg, 0.08)
+    readonly property color raised: mix(fg, 0.17)
+    readonly property color dim: mix(fg, 0.65)
+    readonly property color selected: mix(accent, 0.28)
+
+    function mix(color, amount) {
+        return Qt.tint(bg, Qt.alpha(color, amount));
+    }
+
+    readonly property var favorites: rootModel.favoritesModel
+    property var allApps: null
+    readonly property var results: runnerModel.count > 0 ? runnerModel.modelForRow(0) : null
+    property alias query: runnerModel.query
+
+    preferredRepresentation: compactRepresentation
+    toolTipMainText: "Aplicaciones"
+    toolTipSubText: ""
+
+    compactRepresentation: Compact {}
+    fullRepresentation: Panel {}
+
+    onExpandedChanged: if (!root.expanded) query = ""
+
+    Kicker.RootModel {
+        id: rootModel
+        appletInterface: root
+        appNameFormat: 0
+        flat: true
+        sorted: true
+        showSeparators: false
+        // Sin recientes, la fila 0 es "Todas las aplicaciones"
+        showAllApps: true
+        showRecentApps: false
+        showRecentDocs: false
+        showPowerSession: false
+
+        onRefreshed: root.allApps = modelForRow(0)
+        Component.onCompleted: {
+            favoritesModel.initForClient("org.kde.plasma.kicker.favorites.instance-" + Plasmoid.id);
+            refresh();
+        }
+    }
+
+    Kicker.RunnerModel {
+        id: runnerModel
+        appletInterface: root
+        favoritesModel: rootModel.favoritesModel
+        mergeResults: true
+    }
+}

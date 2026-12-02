@@ -17,7 +17,10 @@
 [kitty](#-kitty) ·
 [zsh](#-zsh) ·
 [miku-login](#-miku-login-tema-sddm) ·
-[HyprKWin](#-hyprkwin-tiling-para-kwin)
+[HyprKWin](#-hyprkwin-tiling-para-kwin) ·
+[Centro de control](#%EF%B8%8F-centro-de-control) ·
+[Lanzador](#-lanzador-de-aplicaciones) ·
+[Reproductor](#-reproductor)
 
 </div>
 
@@ -232,6 +235,58 @@ Script de tiling para **KDE Plasma 6** inspirado en Hyprland (`src/hyprkwin/`). 
 | `Meta+Ctrl+R` | Reorganizar las ventanas |
 
 📖 Lista completa de atajos, ratón e instalación manual en [docs/comandos.md](./docs/comandos.md).
+
+---
+
+## 🎛️ Centro de control
+
+Widget para **KDE Plasma 6** (`src/widgets/control-center/`) que ocupa todo el alto libre de la pantalla. Es opaco, con fondo negro como el panel y el acento del esquema de color activo. Usa las mismas formas redondeadas que el lanzador.
+
+- **Panel:** las apps en segundo plano (clic para abrir, clic derecho para su menú) y los iconos de portapapeles, notificaciones, Wi-Fi y batería, que abren el centro de control. La bandeja del sistema queda oculta, pero cargada.
+- **`Meta+V`:** abre el historial del portapapeles (↑ ↓ y Enter para copiar), con miniaturas de las imágenes. `--panel` se lo quita al popup de Klipper.
+- **Inicio:** reproductor (Spotify, navegador…) con carátula y progreso, interruptores, volumen y brillo, accesos a apps (con **+** o clic derecho añades y quitas las que quieras), carpetas y CPU/RAM/disco.
+- **Submenús:** Wi-Fi, Bluetooth, sonido y luz nocturna (flecha o clic derecho), además de notificaciones y portapapeles.
+
+```bash
+./src/widgets/control-center/install.sh           # solo instala el widget
+./src/widgets/control-center/install.sh --panel   # además lo coloca en el panel superior
+```
+
+`--panel` añade la bandeja del sistema (apps en segundo plano como Telegram o Discord), oculta tras su flecha los iconos del sistema y quita los widgets sueltos de portapapeles, notificaciones y otros centros de control. Reinicia `plasmashell` y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
+## 🚀 Lanzador de aplicaciones
+
+Widget para **KDE Plasma 6** (`src/widgets/launcher/`) con el mismo fondo negro y acento que el centro de control, una cabecera de Miku, tu foto y un saludo.
+
+- **Búsqueda:** escribe para buscar apps, archivos y más; ↑ ↓ para elegir y Enter para abrir.
+- **Favoritos y Todas las apps:** tarjetas o lista (`Tab` cambia de vista, clic derecho añade o quita de favoritos).
+- **Sesión:** bloquear, suspender, cerrar sesión, reiniciar y apagar.
+
+```bash
+./src/widgets/launcher/install.sh           # solo instala el widget
+./src/widgets/launcher/install.sh --panel   # además sustituye el lanzador del panel superior
+```
+
+`--panel` quita Andromeda, Kickoff o Kicker del panel superior y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
+## 🎵 Reproductor
+
+Widget para **KDE Plasma 6** (`src/widgets/player/`) para lo que esté sonando (Spotify, navegador, reproductores…), con el mismo fondo negro y acento que los demás.
+
+- **Panel:** título en marquesina y anterior, pausa y siguiente, sin fondo, y una línea de progreso. Clic en el título abre el reproductor, clic central pausa y la rueda cambia el volumen de la app.
+- **Reproductor:** carátula (también difuminada de fondo), progreso con salto y botones de ±10 s, volumen, aleatorio y repetición. Los controles que la app no admita se ven apagados.
+- **Letra:** el botón «Letra» la muestra sincronizada (clic en una línea para saltar a ella). Sale de [LRCLIB](https://lrclib.net): solo se consulta con la letra abierta y se le envían el artista y el título.
+
+```bash
+./src/widgets/player/install.sh           # solo instala el widget
+./src/widgets/player/install.sh --panel   # además lo coloca en el panel superior
+```
+
+`--panel` no quita ningún widget y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
 
 ---
 

@@ -64,7 +64,7 @@ apt install fastfetch
 **Instalación manual** (incluida en `./install.sh`)
 ```bash
 mkdir -p ~/.config/fastfetch
-cp -r conf/fastfetch ~/.config/fastfetch
+cp -r src/fastfetch ~/.config/fastfetch
 ```
 
 </details>
@@ -117,7 +117,7 @@ apt install kitty
 **Instalación manual** (incluida en `./install.sh`)
 ```bash
 mkdir -p ~/.config/kitty
-cp -r conf/kitty ~/.config/kitty
+cp -r src/kitty ~/.config/kitty
 ```
 
 </details>
@@ -154,7 +154,7 @@ cp -r conf/kitty ~/.config/kitty
 Configuración de `~/.zshrc` para ejecutar fastfetch **solo en la primera ventana de Kitty**. Las ventanas siguientes no lo muestran, y si se cierra la que lo ejecutó, la próxima vuelve a mostrarlo.
 
 ```bash
-cat conf/zsh/zshconf >> ~/.zshrc
+cat src/zsh/zshconf >> ~/.zshrc
 ```
 
 <details>
@@ -198,15 +198,15 @@ fi
 
 ![miku-login](./docs/capturas/miku-login.png)
 
-Tema de login para SDDM (Qt6) con panel lateral izquierdo (reloj, fecha, selector de usuario, contraseña y sesión) y fondo ilustrado. Vive en `miku-login/`.
+Tema de login para SDDM (Qt6) con panel lateral izquierdo (reloj, fecha, selector de usuario, contraseña y sesión) y fondo ilustrado. Vive en `src/miku-login/`.
 
 El tema **no** se instala con el `./install.sh` principal; tiene su propio script, que por defecto solo copia el tema a `/usr/share/sddm/themes/miku-login` sin activarlo:
 
 ```bash
-./miku-login/install.sh            # solo copia el tema
-./miku-login/install.sh --test     # previsualiza en una ventana
-./miku-login/install.sh --enable   # copia y activa (con backup del conf previo)
-./miku-login/install.sh --disable  # vuelve al tema anterior
+./src/miku-login/install.sh            # solo copia el tema
+./src/miku-login/install.sh --test     # previsualiza en una ventana
+./src/miku-login/install.sh --enable   # copia y activa (con backup del conf previo)
+./src/miku-login/install.sh --disable  # vuelve al tema anterior
 ```
 
 ---
@@ -215,7 +215,7 @@ El tema **no** se instala con el `./install.sh` principal; tiene su propio scrip
 
 ![tiling](./docs/capturas/tiling.png)
 
-Script de tiling para **KDE Plasma 6** inspirado en Hyprland (`hyprkwin/`). Las ventanas se acomodan solas en mosaico, con gaps y proporciones que se ajustan arrastrando los bordes.
+Script de tiling para **KDE Plasma 6** inspirado en Hyprland (`src/hyprkwin/`). Las ventanas se acomodan solas en mosaico, con gaps y proporciones que se ajustan arrastrando los bordes.
 
 ```bash
 ./install.sh --hyprkwin

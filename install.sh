@@ -23,15 +23,15 @@ if [[ $ONLY != hyprkwin ]]; then
       echo "Backing up existing $target -> $backup"
       mv "$target" "$backup"
     fi
-    cp -r "$SCRIPT_DIR/conf/$app" "$target"
+    cp -r "$SCRIPT_DIR/src/$app" "$target"
     echo "Instalado $app en $target"
   done
 fi
 
 # --- HyprKWin (tiling para KWin); solo si hay KDE Plasma 6 ---
 if command -v kpackagetool6 &>/dev/null; then
-  kpackagetool6 --type KWin/Script -i "$SCRIPT_DIR/hyprkwin" 2>/dev/null \
-    || kpackagetool6 --type KWin/Script -u "$SCRIPT_DIR/hyprkwin"
+  kpackagetool6 --type KWin/Script -i "$SCRIPT_DIR/src/hyprkwin" 2>/dev/null \
+    || kpackagetool6 --type KWin/Script -u "$SCRIPT_DIR/src/hyprkwin"
   kwriteconfig6 --file kwinrc --group Plugins --key hyprkwinEnabled true
   # foco que sigue al ratón (follow_mouse de Hyprland); 0 = clic para enfocar
   kwriteconfig6 --file kwinrc --group Windows --key FocusPolicy 1

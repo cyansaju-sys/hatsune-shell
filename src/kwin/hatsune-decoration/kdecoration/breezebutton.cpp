@@ -357,7 +357,7 @@ QColor Button::backgroundColor() const
     } else if (m_animation->state() == QAbstractAnimation::Running) {
         if (type() == DecorationButtonType::Close) {
             if (d->internalSettings()->outlineCloseButton()) {
-                return c->isActive() ? KColorUtils::mix(redColor, redColor.lighter(), m_opacity) : KColorUtils::mix(redColor.lighter(), redColor, m_opacity);
+                return KColorUtils::mix(KColorUtils::mix(d->titleBarColor(), d->fontColor(), c->isActive() ? 0.65 : 0.35), redColor.lighter(), m_opacity);
 
             } else {
                 QColor color(redColor.lighter());
@@ -379,7 +379,7 @@ QColor Button::backgroundColor() const
         }
 
     } else if (type() == DecorationButtonType::Close && d->internalSettings()->outlineCloseButton()) {
-        return c->isActive() ? redColor : d->fontColor();
+        return KColorUtils::mix(d->titleBarColor(), d->fontColor(), c->isActive() ? 0.65 : 0.35);
 
     } else {
         return QColor();

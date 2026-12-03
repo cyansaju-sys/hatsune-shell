@@ -11,7 +11,7 @@ PlasmoidItem {
     Kirigami.Theme.inherit: false
     Kirigami.Theme.colorSet: Kirigami.Theme.View
 
-    readonly property color bg: "#000000"
+    readonly property color bg: Kirigami.Theme.backgroundColor
     readonly property color fg: Kirigami.Theme.textColor
     readonly property color accent: Kirigami.Theme.highlightColor
     // Iconos sobre el acento. Casi negro: con #000000 puro Kirigami.Icon podría no teñirlos

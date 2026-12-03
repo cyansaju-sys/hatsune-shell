@@ -2,7 +2,7 @@
 widgetStyle=Breeze
 
 [kdeglobals][General]
-ColorScheme=BreezeDark
+ColorScheme=Hatsune
 
 [kdeglobals][Icons]
 Theme=Fluent
@@ -17,8 +17,10 @@ Image=Next
 cursorTheme=breeze_cursors
 
 [kwinrc][org.kde.kdecoration2]
-library=org.kde.breeze
-theme=Breeze
+library=org.kde.hatsune
+theme=Hatsune
+ButtonsOnLeft=MNS
+ButtonsOnRight=IAX
 
 [ksplashrc][KSplash]
 Theme=org.hatsune.desktop

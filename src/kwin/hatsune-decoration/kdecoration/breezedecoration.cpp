@@ -156,27 +156,20 @@ void Decoration::setOpacity(qreal value)
 //________________________________________________________________
 QColor Decoration::titleBarColor() const
 {
-    if (hideTitleBar()) {
-        return window()->color(ColorGroup::Inactive, ColorRole::TitleBar);
-    } else if (m_animation->state() == QAbstractAnimation::Running) {
-        return KColorUtils::mix(window()->color(ColorGroup::Inactive, ColorRole::TitleBar),
-                                window()->color(ColorGroup::Active, ColorRole::TitleBar),
-                                m_opacity);
-    } else {
-        return window()->color(window()->isActive() ? ColorGroup::Active : ColorGroup::Inactive, ColorRole::TitleBar);
-    }
+    // El mismo color que el fondo de la ventana, para que la barra no se distinga del contenido
+    return window()->palette().color(QPalette::Window);
 }
 
 //________________________________________________________________
 QColor Decoration::fontColor() const
 {
+    // Color de texto de la ventana; atenuado hacia el fondo si no está activa
+    const QColor active = window()->palette().color(QPalette::WindowText);
+    const QColor inactive = KColorUtils::mix(titleBarColor(), active, 0.6);
     if (m_animation->state() == QAbstractAnimation::Running) {
-        return KColorUtils::mix(window()->color(ColorGroup::Inactive, ColorRole::Foreground),
-                                window()->color(ColorGroup::Active, ColorRole::Foreground),
-                                m_opacity);
-    } else {
-        return window()->color(window()->isActive() ? ColorGroup::Active : ColorGroup::Inactive, ColorRole::Foreground);
+        return KColorUtils::mix(inactive, active, m_opacity);
     }
+    return window()->isActive() ? active : inactive;
 }
 
 //________________________________________________________________

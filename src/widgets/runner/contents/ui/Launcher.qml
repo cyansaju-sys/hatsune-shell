@@ -83,7 +83,7 @@ Window {
         Kirigami.Theme.inherit: false
         Kirigami.Theme.colorSet: Kirigami.Theme.View
 
-        readonly property color bg: "#000000"
+        readonly property color bg: Kirigami.Theme.backgroundColor
         readonly property color fg: Kirigami.Theme.textColor
         readonly property color accent: Kirigami.Theme.highlightColor
         readonly property color accentText: "#050505"

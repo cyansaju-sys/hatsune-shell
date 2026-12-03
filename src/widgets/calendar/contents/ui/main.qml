@@ -38,6 +38,19 @@ PlasmoidItem {
         onTriggered: root.now = new Date()
     }
 
+    // Hora según el formato elegido en las preferencias (ver config/main.xml)
+    function formatTime(date, seconds) {
+        const choice = Plasmoid.configuration.timeFormat;
+        let format = ["", "HH:mm", "h:mm AP", "h:mm AP"][choice]
+            || Qt.locale().timeFormat(Locale.ShortFormat);
+        if (seconds) {
+            format = format.replace("mm", "mm:ss");
+        }
+        const text = Qt.formatTime(date, format);
+        // Qt solo cuenta de 1 a 12 si el formato lleva AP, así que se quita después
+        return choice === 3 ? text.replace(/\s*[AP]M$/i, "") : text;
+    }
+
     function openDateSettings() {
         KCMUtils.KCMLauncher.openSystemSettings("kcm_clock");
         expanded = false;

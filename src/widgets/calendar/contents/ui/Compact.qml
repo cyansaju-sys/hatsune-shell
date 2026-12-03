@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
 import "components"
 
@@ -18,7 +19,7 @@ MouseArea {
     Label {
         id: time
         anchors.centerIn: parent
-        text: Qt.formatTime(root.now, "HH:mm")
+        text: root.formatTime(root.now, Plasmoid.configuration.showSeconds)
         color: root.fg
         font.family: Kirigami.Theme.fixedWidthFont.family
         font.pointSize: 12

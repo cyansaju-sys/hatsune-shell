@@ -488,7 +488,7 @@ FocusScope {
                             Label {
                                 width: parent.width
                                 text: entry.modelData.isAllDay ? "Todo el día"
-                                    : Qt.formatTime(entry.modelData.startDateTime, "HH:mm") + " – " + Qt.formatTime(entry.modelData.endDateTime, "HH:mm")
+                                    : root.formatTime(entry.modelData.startDateTime, false) + " – " + root.formatTime(entry.modelData.endDateTime, false)
                                 color: root.dim
                                 font.pointSize: Kirigami.Theme.smallFont.pointSize
                             }

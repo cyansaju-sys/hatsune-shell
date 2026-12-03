@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+    <group name="General">
+        <!-- 0: según el sistema, 1: 24 horas, 2: 12 horas con AM/PM, 3: 12 horas sin AM/PM -->
+        <entry name="timeFormat" type="Int">
+            <default>1</default>
+        </entry>
+        <entry name="showSeconds" type="Bool">
+            <default>false</default>
+        </entry>
+    </group>
+</kcfg>

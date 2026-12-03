@@ -317,6 +317,7 @@ Widget para **KDE Plasma 6** (`src/widgets/player/`) para lo que esté sonando (
 Widget para **KDE Plasma 6** (`src/widgets/calendar/`) con el mismo fondo negro y acento que los demás.
 
 - **Panel:** la hora, sin fondo; clic para abrir el calendario.
+- **Formato de hora:** en las preferencias del widget (clic derecho → Configurar): según el sistema, 24 horas o 12 horas con o sin AM/PM, y segundos opcionales.
 - **Calendario:** en vertical y por tarjetas, con vistas de días, meses y años (la rueda o las flechas avanzan), botón «Hoy» y pin para dejarlo abierto. Con las flechas del teclado cambias de día.
 - **Eventos:** los del día elegido, a partir de los plugins de calendario de Plasma: por ahora los festivos.
 

@@ -7,10 +7,20 @@ Rectangle {
     id: root
     width: 1920
     height: 1080
-    color: "#000000"
+    color: bgColor
 
     readonly property string fontFamily: config.font || "Cascadia Code"
-    readonly property color accent: config.accent || "#8fb8d8"
+    // Paleta Hatsune: la misma del esquema de color y de los widgets
+    readonly property color bgColor: config.background_color || "#141a20"
+    readonly property color fg: config.foreground || "#e6e9e5"
+    readonly property color accent: config.accent || "#7cc7e0"
+    readonly property color accentText: "#050505"
+    readonly property color alert: config.alert || "#da4453"
+    readonly property color card: mix(fg, 0.08)
+    readonly property color raised: mix(fg, 0.17)
+    readonly property color dim: mix(fg, 0.65)
+    readonly property color selected: mix(accent, 0.28)
+    function mix(c, amount) { return Qt.tint(bgColor, Qt.alpha(c, amount)) }
     readonly property string panelCfg: String(config.panelWidth || "20%")
     readonly property real panelW: Math.min(panelCfg.indexOf("%") >= 0
                                             ? width * parseFloat(panelCfg) / 100
@@ -72,11 +82,11 @@ Rectangle {
             brightness: -0.15
             saturation: -0.1
         }
-        Rectangle { anchors.fill: parent; color: "#0b1012"; opacity: 0.75 }
+        Rectangle { anchors.fill: parent; color: root.bgColor; opacity: 0.82 }
         Rectangle {  // borde derecho
             anchors.right: parent.right
             width: 1; height: parent.height
-            color: "#ffffff"; opacity: 0.12
+            color: root.fg; opacity: 0.12
         }
 
         // ---- Reloj ----
@@ -89,14 +99,14 @@ Rectangle {
             Text { font.family: root.fontFamily;
                 id: time
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: "white"
+                color: root.fg
                 font.pixelSize: Math.min(96, panel.width * 0.3); font.bold: true
                 text: Qt.formatTime(new Date(), "hh:mm")
             }
             Text { font.family: root.fontFamily;
                 id: date
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: "white"; opacity: 0.85
+                color: root.accent
                 font.pixelSize: Math.min(22, panel.width * 0.1); font.bold: true
                 text: Qt.formatDate(new Date(), "dddd d MMMM")
             }
@@ -121,11 +131,12 @@ Rectangle {
             Rectangle {
                 id: userBtn
                 width: parent.width; height: 42; radius: 21
-                color: ma.containsMouse ? "#2c3b40" : "#1a2326"
-                opacity: 0.95
+                color: ma.containsMouse ? root.raised : root.card
+                border.width: 1
+                border.color: root.showUsers ? root.accent : color
                 Row {
                     anchors.centerIn: parent; spacing: 8
-                    Text { font.family: root.fontFamily; color: "white"; font.pixelSize: 16; font.bold: true
+                    Text { font.family: root.fontFamily; color: root.fg; font.pixelSize: 16; font.bold: true
                            text: root.userReal(root.currentUser) }
                     Image { width: 16; height: 16; anchors.verticalCenter: parent.verticalCenter
                             source: "assets/chevron-down.svg"; sourceSize: Qt.size(32, 32) }
@@ -142,7 +153,7 @@ Rectangle {
                 width: parent.width
                 height: root.showUsers ? Math.min(userList.contentHeight, 200) + 12 : 0
                 visible: height > 0
-                radius: 14; color: "#10181a"; clip: true
+                radius: 12; color: root.card; clip: true
                 Behavior on height { NumberAnimation { duration: 150 } }
                 ListView {
                     id: userList
@@ -150,13 +161,13 @@ Rectangle {
                     model: userModel
                     clip: true
                     delegate: Rectangle {
-                        width: userList.width; height: 40; radius: 10
-                        color: index === root.currentUser ? root.accent
-                             : (dm.containsMouse ? "#2c3b40" : "transparent")
+                        width: userList.width; height: 40; radius: 12
+                        color: index === root.currentUser ? root.selected
+                             : (dm.containsMouse ? root.raised : "transparent")
                         Text { font.family: root.fontFamily;
                             anchors.verticalCenter: parent.verticalCenter
                             x: 14
-                            color: index === root.currentUser ? "#000000" : "white"
+                            color: root.fg
                             font.pixelSize: 15
                             text: (model.realName || model.name) + "  (" + model.name + ")"
                         }
@@ -176,9 +187,9 @@ Rectangle {
             // contraseña
             Rectangle {
                 width: parent.width; height: 42; radius: 21
-                color: "#1a2326"
-                border.width: root.failed ? 2 : 0
-                border.color: "#e06c75"
+                color: root.card
+                border.width: root.failed ? 2 : 1
+                border.color: root.failed ? root.alert : (password.activeFocus ? root.accent : root.card)
                 transform: Translate { id: shakeT }
                 SequentialAnimation {
                     id: shake
@@ -191,7 +202,9 @@ Rectangle {
                     anchors.fill: parent
                     anchors.leftMargin: 20; anchors.rightMargin: 48
                     verticalAlignment: TextInput.AlignVCenter
-                    color: "white"; font.pixelSize: 16
+                    color: root.fg; font.pixelSize: 16
+                    selectionColor: root.accent
+                    selectedTextColor: root.accentText
                     echoMode: reveal.checked ? TextInput.Normal : TextInput.Password
                     passwordCharacter: "•"
                     focus: true
@@ -205,7 +218,7 @@ Rectangle {
                     Text { font.family: root.fontFamily;
                         visible: !password.text.length
                         anchors.verticalCenter: parent.verticalCenter
-                        color: "white"; opacity: 0.45; font.pixelSize: 16
+                        color: root.dim; font.pixelSize: 16
                         text: "Contraseña"
                     }
                 }
@@ -230,15 +243,15 @@ Rectangle {
             Text { font.family: root.fontFamily;
                 visible: root.failed
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: "#e06c75"; font.pixelSize: 14
+                color: root.alert; font.pixelSize: 14
                 text: "Contraseña incorrecta"
             }
 
             Rectangle {
                 id: loginBtn
                 width: parent.width; height: 42; radius: 21
-                color: lm.pressed ? "#000000" : (lm.containsMouse ? "#232f33" : "#000000")
-                Text { font.family: root.fontFamily; anchors.centerIn: parent; color: "white"; font.pixelSize: 16; font.bold: true; text: "Iniciar sesión" }
+                color: lm.pressed ? Qt.darker(root.accent, 1.25) : (lm.containsMouse ? Qt.lighter(root.accent, 1.12) : root.accent)
+                Text { font.family: root.fontFamily; anchors.centerIn: parent; color: root.accentText; font.pixelSize: 16; font.bold: true; text: "Iniciar sesión" }
                 MouseArea { id: lm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: doLogin() }
             }
 
@@ -247,7 +260,7 @@ Rectangle {
                 width: parent.width; height: 24
                 Text { font.family: root.fontFamily;
                     anchors.centerIn: parent
-                    color: "white"; opacity: 0.7; font.pixelSize: 13
+                    color: root.dim; font.pixelSize: 13
                     text: "Sesión: " + root.sessName(root.currentSession) + "  ▾"
                     MouseArea {
                         anchors.fill: parent; cursorShape: Qt.PointingHandCursor
@@ -259,17 +272,17 @@ Rectangle {
                 width: parent.width
                 height: root.showSessions ? Math.min(sessList.contentHeight, 160) + 12 : 0
                 visible: height > 0
-                radius: 14; color: "#10181a"; clip: true
+                radius: 12; color: root.card; clip: true
                 ListView {
                     id: sessList
                     anchors.fill: parent; anchors.margins: 6
                     model: sessionModel; clip: true
                     delegate: Rectangle {
-                        width: sessList.width; height: 36; radius: 10
-                        color: index === root.currentSession ? root.accent : (sm.containsMouse ? "#2c3b40" : "transparent")
+                        width: sessList.width; height: 36; radius: 12
+                        color: index === root.currentSession ? root.selected : (sm.containsMouse ? root.raised : "transparent")
                         Text { font.family: root.fontFamily;
                             anchors.verticalCenter: parent.verticalCenter; x: 14
-                            color: index === root.currentSession ? "#000000" : "white"
+                            color: root.fg
                             font.pixelSize: 14; text: model.name
                         }
                         MouseArea {
@@ -282,7 +295,15 @@ Rectangle {
         }
 
         // ---- Botones de energía ----
+        Rectangle {
+            anchors.bottom: powerRow.top
+            anchors.bottomMargin: 18
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: form.width; height: 1
+            color: root.raised
+        }
         Row {
+            id: powerRow
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 40
             anchors.horizontalCenter: parent.horizontalCenter
@@ -300,13 +321,14 @@ Rectangle {
                     Rectangle {
                         width: Math.min(44, parent.width - 4); height: width; radius: width / 2
                         anchors.horizontalCenter: parent.horizontalCenter
-                        color: pm.containsMouse ? "#2c3b40" : "#1a2326"
+                        color: pm.pressed ? Qt.darker(root.raised, 1.25)
+                             : (pm.containsMouse ? root.raised : root.card)
                         Image { anchors.centerIn: parent; width: 22; height: 22; sourceSize: Qt.size(44, 44)
                                 source: ["assets/poweroff.svg", "assets/reboot.svg", "assets/suspend.svg", "assets/hibernate.svg"][modelData.a] }
                     }
                     Text { font.family: root.fontFamily;
                         anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter
-                        color: "white"; opacity: 0.8; font.pixelSize: 12; text: modelData.t
+                        color: root.dim; font.pixelSize: 12; text: modelData.t
                         visible: parent.width >= 60
                     }
                     MouseArea {
@@ -322,5 +344,15 @@ Rectangle {
         sddm.login(userName(currentUser), password.text, currentSession)
     }
 
-    Component.onCompleted: password.forceActiveFocus()
+    // Entrada suave, la misma de los popups: el contenido aparece creciendo un poco
+    ParallelAnimation {
+        id: appear
+        NumberAnimation { targets: [clock, form]; property: "scale"; from: 0.94; to: 1; duration: 220; easing.type: Easing.OutCubic }
+        NumberAnimation { targets: [clock, form]; property: "opacity"; from: 0; to: 1; duration: 180 }
+    }
+
+    Component.onCompleted: {
+        appear.start()
+        password.forceActiveFocus()
+    }
 }

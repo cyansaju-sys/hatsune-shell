@@ -4,6 +4,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.plasma.private.kicker as Kicker
+import org.kde.plasma.workspace.dbus as DBus
 
 PlasmoidItem {
     id: root
@@ -24,6 +25,18 @@ PlasmoidItem {
 
     Launcher {
         id: launcher
+    }
+
+    // Lo que reenvía contents/code/keys.py al escribir con el escritorio vacío
+    DBus.SignalWatcher {
+        busType: DBus.BusType.Session
+        service: "org.kde.krunner"
+        path: "/App"
+        iface: "hatsune.runner.Keys"
+
+        function dbusTyped(term) {
+            launcher.type(String(term));
+        }
     }
 
     // Con el atajo del widget puesto, le suma los demás de KRunner: Alt+F2 y la tecla Buscar.

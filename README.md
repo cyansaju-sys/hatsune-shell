@@ -295,6 +295,7 @@ Widget para **KDE Plasma 6** (`src/widgets/launcher/`) con el mismo fondo negro 
 Widget para **KDE Plasma 6** (`src/widgets/runner/`) que sustituye a KRunner por un buscador al estilo de los de Hyprland (rofi): centrado, opaco y sin oscurecer la pantalla, con borde con el acento y manejado con el teclado. No ocupa sitio en el panel.
 
 - **`Alt+Espacio`, `Alt+F2` o la tecla Buscar** (los atajos de KRunner): abren y cierran. Sin escribir muestra todas las apps; al escribir, apps, archivos, atajos y demás resultados de KRunner, cada uno con su categoría.
+- **Escribir en el escritorio:** sin ninguna ventana enfocada, empieza a teclear y el buscador se abre con ese texto. Lo hace un servicio de usuario (`hatsune-runner-keys`, necesita `python-dbus` y `python-gobject`) que ocupa el sitio de KRunner.
 - **Teclado:** ↑ ↓ (o `Tab`, `Ctrl+J`/`K`, `Ctrl+N`/`P`) para elegir, Enter para abrir y `Esc` para cerrar. Un clic fuera también cierra.
 
 ```bash

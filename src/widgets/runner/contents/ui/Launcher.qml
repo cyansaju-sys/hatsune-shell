@@ -44,6 +44,14 @@ Window {
         }
     }
 
+    // Texto tecleado en el escritorio: abre el buscador ya con él
+    function type(text) {
+        if (!visible) {
+            toggle();
+        }
+        search.text = text;
+    }
+
     function close() {
         visible = false;
         root.query = "";
@@ -107,7 +115,7 @@ Window {
         id: box
 
         anchors.centerIn: parent
-        width: Math.min(620, window.width - 32)
+        width: Math.min(440, window.width - 32)
         height: content.implicitHeight + 24
         radius: 14
         color: theme.bg

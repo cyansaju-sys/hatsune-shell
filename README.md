@@ -23,7 +23,8 @@
 [Buscador](#-buscador) ·
 [Reproductor](#-reproductor) ·
 [Calendario](#-calendario) ·
-[Monitor](#-monitor-del-sistema)
+[Monitor](#-monitor-del-sistema) ·
+[Dock](#-dock)
 
 </div>
 
@@ -342,6 +343,22 @@ Widget para **KDE Plasma 6** (`src/widgets/monitor/`) con el mismo fondo negro y
 ```
 
 `--panel` quita KVitals y pone este en su sitio (si no estaba, lo añade) y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
+## 🚢 Dock
+
+Widget para **KDE Plasma 6** (`src/widgets/dock/`) que sustituye al gestor de tareas de solo iconos.
+
+- **Apps:** las fijadas y las abiertas, agrupadas por aplicación, con zoom al pasar el ratón.
+- **Ratón:** clic abre, enfoca o minimiza; clic central abre otra ventana; clic derecho abre el menú: controles de música, lista de ventanas, nueva ventana, fijar, minimizar, maximizar, pantalla completa, mantener encima, mover de escritorio y cerrar.
+
+```bash
+./src/widgets/dock/install.sh           # solo instala el widget
+./src/widgets/dock/install.sh --panel   # además sustituye el dock de los paneles inferiores
+```
+
+`--panel` conserva las apps fijadas, quita el borde de Panel Colorizer, ajusta el alto del panel a 46 px y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
 
 ---
 

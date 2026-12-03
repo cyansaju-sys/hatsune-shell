@@ -184,7 +184,12 @@ FocusScope {
         }
     }
 
+    Appear {
+        items: [content]
+    }
+
     ColumnLayout {
+        id: content
         anchors.fill: parent
         anchors.margins: 10
         spacing: 8

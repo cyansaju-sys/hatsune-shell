@@ -85,6 +85,10 @@ Item {
         font.pointSize: Kirigami.Theme.smallFont.pointSize
     }
 
+    Appear {
+        items: [column]
+    }
+
     ColumnLayout {
         id: column
         anchors.fill: parent

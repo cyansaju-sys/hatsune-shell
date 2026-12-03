@@ -103,7 +103,12 @@ FocusScope {
         }
     }
 
+    Appear {
+        items: [banner, content]
+    }
+
     ColumnLayout {
+        id: content
         anchors.fill: parent
         anchors.margins: 12
         spacing: 10

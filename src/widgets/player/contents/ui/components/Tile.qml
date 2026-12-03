@@ -1,6 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.plasmoid
 
 // Botón de color. Con "hasMenu" muestra una flecha (o clic derecho) que abre un submenú.
 Rectangle {
@@ -38,48 +40,47 @@ Rectangle {
         color: tile.checked ? root.accentText : root.dim
     }
 
-    MouseArea {
-        id: area
+    // Etiqueta nativa de Plasma, con un solo borde. Envuelve las áreas de clic para no taparlas
+    PlasmaCore.ToolTipArea {
         anchors.fill: parent
-        hoverEnabled: true
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-        onClicked: mouse => {
-            if (mouse.button === Qt.RightButton && tile.hasContext) {
-                tile.context();
-            } else if (mouse.button === Qt.RightButton && tile.hasMenu) {
-                tile.menu();
-            } else if (mouse.button === Qt.LeftButton) {
-                tile.clicked();
+        mainText: tile.tip
+        location: Plasmoid.location
+
+        MouseArea {
+            id: area
+            anchors.fill: parent
+            hoverEnabled: true
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            onClicked: mouse => {
+                if (mouse.button === Qt.RightButton && tile.hasContext) {
+                    tile.context();
+                } else if (mouse.button === Qt.RightButton && tile.hasMenu) {
+                    tile.menu();
+                } else if (mouse.button === Qt.LeftButton) {
+                    tile.clicked();
+                }
             }
         }
-    }
 
-    MouseArea {
-        visible: tile.hasMenu
-        anchors.right: parent.right
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        width: 22
-        onClicked: tile.menu()
+        MouseArea {
+            visible: tile.hasMenu
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: 22
+            onClicked: tile.menu()
 
-        Kirigami.Icon {
-            anchors.centerIn: parent
-            width: 14
-            height: 14
-            source: "arrow-right-symbolic"
-            isMask: true
-            color: tile.checked ? root.accentText : root.dim
+            Kirigami.Icon {
+                anchors.centerIn: parent
+                width: 14
+                height: 14
+                source: "arrow-right-symbolic"
+                isMask: true
+                color: tile.checked ? root.accentText : root.dim
+            }
         }
     }
 
     Accessible.role: Accessible.Button
     Accessible.name: tip
-
-    HoverHandler {
-        id: hover
-    }
-    PlasmaToolTip {
-        text: tile.tip
-        visible: hover.hovered && tile.tip !== ""
-    }
 }

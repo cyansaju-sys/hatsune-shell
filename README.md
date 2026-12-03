@@ -242,6 +242,18 @@ Script de tiling para **KDE Plasma 6** inspirado en Hyprland (`src/kwin/hyprkwin
 
 ---
 
+## 🧩 Panel superior
+
+`src/plasma/panel/` guarda el panel superior completo: paginador de escritorios, CatWalk (CPU), monitor, selector de color, reloj centrado, reproductor, centro de control, lanzador, buscador y el aspecto de Panel Colorizer (`colorizer.json`).
+
+```bash
+./src/plasma/panel/install.sh
+```
+
+Si no hay panel superior, lo crea. Instala lo que falte (el selector de color con `kdeplasma-addons`; Panel Colorizer y CatWalk desde AUR, con `yay`, `paru` o, si no tienes ninguno, `makepkg`; [Plasma Gnome Pager](https://github.com/KenanSalar/plasma-gnome-pager) desde sus releases) y los widgets de Hatsune, quita del panel superior los widgets que no estén en la lista, desactiva KRunner y reinicia `plasmashell`. Antes guarda una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
 ## 🎛️ Centro de control
 
 Widget para **KDE Plasma 6** (`src/widgets/control-center/`) que ocupa todo el alto libre de la pantalla. Es opaco, con fondo negro como el panel y el acento del esquema de color activo. Usa las mismas formas redondeadas que el lanzador.

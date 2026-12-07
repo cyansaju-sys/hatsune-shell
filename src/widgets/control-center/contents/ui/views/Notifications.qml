@@ -6,17 +6,9 @@ import "../components"
 ColumnLayout {
     spacing: 8
 
-    NotificationManager.Notifications {
-        id: history
-        showExpired: true
-        showDismissed: true
-        sortMode: NotificationManager.Notifications.SortByDate
-        groupMode: NotificationManager.Notifications.GroupDisabled
-    }
-
     // Verlas las marca como leídas
-    Component.onCompleted: history.lastRead = new Date()
-    Component.onDestruction: history.lastRead = new Date()
+    Component.onCompleted: root.store?.markRead()
+    Component.onDestruction: root.store?.markRead()
 
     RowLayout {
         Label {
@@ -29,33 +21,57 @@ ColumnLayout {
         }
         TextButton {
             text: "Borrar todo"
-            onClicked: {
-                for (let i = history.count - 1; i >= 0; --i) {
-                    history.close(history.index(i, 0));
-                }
-                history.clear(NotificationManager.Notifications.ClearExpired);
-            }
+            onClicked: root.store.clear()
         }
     }
 
-    List {
-        model: history
-        placeholder: "Sin notificaciones"
+    // Descargas, instalaciones y copias en curso
+    NotificationManager.Notifications {
+        id: jobs
+        showNotifications: false
+        showJobs: true
+        showExpired: true
+        showDismissed: true
+        groupMode: NotificationManager.Notifications.GroupDisabled
+    }
+
+    Repeater {
+        model: jobs
 
         delegate: NotificationCard {
             required property int index
             required property var model
 
-            width: ListView.view.width
+            Layout.fillWidth: true
             entry: model
-            critical: model.urgency === NotificationManager.Notifications.CriticalUrgency
-            onClosed: history.close(history.index(index, 0))
-            onClicked: {
-                if (model.hasDefaultAction) {
-                    history.invokeDefaultAction(history.index(index, 0));
-                    root.expanded = false;
-                }
-            }
+            job: model
+            visible: running
+            // Un trabajo en curso se cancela con su botón, no se descarta
+            closable: false
+            onAction: name => control(jobs, jobs.index(index, 0), name)
+        }
+    }
+
+    List {
+        model: root.store?.entries ?? null
+        placeholder: jobs.activeJobsCount > 0 ? "" : "Sin notificaciones"
+
+        delegate: NotificationCard {
+            id: item
+
+            required property string key
+            required property int revision
+
+            width: ListView.view.width
+            // "revision" cambia cuando la app actualiza la notificación
+            entry: revision >= 0 ? root.store.entry(key) : null
+            message: root.store.isMessage(entry)
+            web: !!entry.url
+            canType: revision >= 0 && root.store.canType(key)
+            onClosed: root.store.remove(key)
+            onClicked: root.store.open(key)
+            onOpenRequested: root.store.open(key)
+            onReply: text => root.store.reply(key, text)
         }
     }
 

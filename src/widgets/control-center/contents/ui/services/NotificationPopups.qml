@@ -16,6 +16,7 @@ Item {
         limit: 4
         showExpired: false
         showDismissed: false
+        showJobs: true
         sortMode: NotificationManager.Notifications.SortByDate
         groupMode: NotificationManager.Notifications.GroupDisabled
     }
@@ -33,7 +34,9 @@ Item {
         visible: false
         type: PlasmaCore.Dialog.Notification
         location: PlasmaCore.Types.Floating
-        flags: Qt.WindowDoesNotAcceptFocus
+        // Solo toma el teclado mientras se escribe una respuesta
+        property int replies: 0
+        flags: replies > 0 ? Qt.Widget : Qt.WindowDoesNotAcceptFocus
         backgroundHints: PlasmaCore.Dialog.NoBackground
         // Abajo a la derecha, por encima de los paneles y del dock inferior
         readonly property var free: Plasmoid.containment?.availableScreenRect
@@ -62,16 +65,37 @@ Item {
                         required property var model
 
                         entry: model
+                        job: model.type === NotificationManager.Notifications.JobType ? model : null
                         surface: root.bg
                         critical: model.urgency === NotificationManager.Notifications.CriticalUrgency
                         function modelIndex() {
                             return popups.index(index, 0);
                         }
+                        function storeKey() {
+                            return root.store?.keyOf(modelIndex()) ?? "";
+                        }
+                        // expire() destruye la tarjeta: va siempre al final
                         function open() {
-                            if (model.hasDefaultAction) {
-                                popups.invokeDefaultAction(modelIndex());
+                            const target = modelIndex();
+                            root.store?.open(storeKey());
+                            popups.expire(target);
+                        }
+                        readonly property var record: root.store ? root.store.read(modelIndex()) : null
+                        message: record !== null && root.store.isMessage(record)
+                        web: !!record?.url
+                        canType: model.hasReplyAction === true
+                        onReplyingChanged: {
+                            dialog.replies += replying ? 1 : -1;
+                            if (replying) {
+                                Qt.callLater(() => dialog.requestActivate());
                             }
-                            popups.expire(modelIndex());
+                        }
+                        Component.onDestruction: if (replying) dialog.replies -= 1
+                        onOpenRequested: open()
+                        onReply: text => {
+                            const target = modelIndex();
+                            root.store?.reply(storeKey(), text);
+                            popups.expire(target);
                         }
                         // Las acciones se copian al crearse: como enlace se quedaban vacías
                         Component.onCompleted: {
@@ -83,18 +107,35 @@ Item {
                         visible: critical || !NotificationManager.Server.inhibited
                         Layout.fillWidth: true
 
-                        onClicked: open()
-                        onClosed: popups.close(modelIndex())
+                        onClicked: if (!running) open()
+                        onClosed: {
+                            // Cerrar el aviso de una descarga en curso solo lo oculta
+                            if (running) {
+                                popups.expire(modelIndex());
+                                return;
+                            }
+                            const key = storeKey();
+                            if (root.store) {
+                                root.store.remove(key);
+                            } else {
+                                popups.close(modelIndex());
+                            }
+                        }
                         onAction: name => {
-                            popups.invokeAction(modelIndex(), name);
-                            popups.expire(modelIndex());
+                            const target = modelIndex();
+                            if (job !== null) {
+                                control(popups, target, name);
+                                return;
+                            }
+                            popups.invokeAction(target, name);
+                            popups.expire(target);
                         }
 
                         // timeout: -1 = el de siempre, 0 = no caduca. Al pasar el ratón se detiene
                         Timer {
                             interval: popup.model.timeout > 0 ? popup.model.timeout : 5000
-                            running: !popup.hovered && !popup.critical && popup.model.timeout !== 0
-                                && popup.model.type !== NotificationManager.Notifications.JobType
+                            running: !popup.hovered && !popup.replying && !popup.critical && popup.model.timeout !== 0
+                                && !popup.running
                             onTriggered: popups.expire(popup.modelIndex())
                         }
                     }

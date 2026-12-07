@@ -3,13 +3,15 @@ import QtQuick.Layouts
 import QtQuick.Effects
 import org.kde.kirigami as Kirigami
 
-// Indicador del panel: solo muestra el estado, el clic lo recibe todo el grupo
+// Indicador del panel: muestra el estado; el clic lo recibe todo el grupo salvo si es clickable
 RowLayout {
     id: button
 
     property string icon
     property string label
     property bool badge: false
+    property bool clickable: false
+    signal clicked()
     // Blanco sobre el panel negro (con el color del tema salen apagados); oscuro cuando el
     // widget está abierto, sobre el resaltado de Plasma
     readonly property color tint: root.expanded ? root.accentText : "#fefefe"
@@ -34,6 +36,12 @@ RowLayout {
             isMask: true
             layer.enabled: true
             layer.effect: Tinted {}
+        }
+        MouseArea {
+            anchors.fill: parent
+            anchors.margins: -4
+            enabled: button.clickable
+            onClicked: button.clicked()
         }
         Rectangle {
             visible: button.badge

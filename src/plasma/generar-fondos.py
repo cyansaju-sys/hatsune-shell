@@ -92,6 +92,9 @@ def sombra(x0, y0, r, s):
     inicio = r / e
     for pieza, x, y, w, h in cajas(x0, y0, e):
         if pieza == "center":
+            # Aunque no pinte nada, sin ella KSvg ignora el prefijo "shadow" y
+            # vuelve a dibujar el marco normal alrededor (doble borde)
+            yield f'<g id="shadow-center">{rect(x, y, w, h, NADA)}</g>'
             continue
         grad = f"s-{pieza}"
         if pieza in LADOS:

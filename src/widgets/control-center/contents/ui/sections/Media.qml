@@ -1,4 +1,5 @@
 import QtQuick
+import QtQml.Models
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
@@ -9,7 +10,26 @@ import "../components"
 Card {
     id: card
 
-    readonly property var player: mpris.currentPlayer
+    // El reproductor elegido por Plasma; si no tiene canción (Chrome deja uno vacío), el que
+    // esté sonando o, si no, cualquiera con canción
+    readonly property var player: {
+        const chosen = mpris.currentPlayer;
+        if ((chosen?.track ?? "") !== "") {
+            return chosen;
+        }
+        let paused = null;
+        for (let i = 0; i < sources.count; ++i) {
+            const source = sources.objectAt(i)?.source;
+            if ((source?.track ?? "") === "") {
+                continue;
+            }
+            if (source.playbackStatus === Mpris.PlaybackStatus.Playing) {
+                return source;
+            }
+            paused = paused ?? source;
+        }
+        return paused ?? chosen;
+    }
     readonly property bool available: (player?.track ?? "") !== ""
     readonly property bool playing: player?.playbackStatus === Mpris.PlaybackStatus.Playing
 
@@ -21,6 +41,14 @@ Card {
 
     Mpris.Mpris2Model {
         id: mpris
+    }
+    Instantiator {
+        id: sources
+        model: mpris
+        delegate: QtObject {
+            required property var model
+            readonly property var source: model.container
+        }
     }
 
     // La posición no se notifica sola: se pide mientras el panel está abierto
@@ -37,30 +65,6 @@ Card {
         Layout.preferredWidth: 34
         implicitHeight: 26
         checked: false
-    }
-
-    // Selector, solo si hay varias apps con sonido (la primera fila es "automático")
-    RowLayout {
-        visible: players.count > 2
-        spacing: 4
-
-        Repeater {
-            id: players
-            model: mpris
-
-            delegate: TextButton {
-                required property int index
-                required property var model
-
-                visible: !model.isMultiplexer
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                implicitHeight: 22
-                text: model.identity ?? ""
-                color: mpris.currentPlayer === model.container ? root.selected : root.raised
-                onClicked: mpris.currentIndex = index
-            }
-        }
     }
 
     RowLayout {

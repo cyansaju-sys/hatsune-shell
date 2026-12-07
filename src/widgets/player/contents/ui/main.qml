@@ -1,4 +1,5 @@
 import QtQuick
+import QtQml.Models
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
@@ -27,7 +28,26 @@ PlasmoidItem {
 
     // Lo que está sonando (Spotify, navegador…), a través de MPRIS
     readonly property alias players: mpris
-    readonly property var player: mpris.currentPlayer
+    // El reproductor elegido por Plasma; si no tiene canción (Chrome deja uno vacío que ocultaba
+    // el widget con Spotify sonando), el que esté sonando o, si no, cualquiera con canción
+    readonly property var player: {
+        const chosen = mpris.currentPlayer;
+        if ((chosen?.track ?? "") !== "") {
+            return chosen;
+        }
+        let paused = null;
+        for (let i = 0; i < sources.count; ++i) {
+            const source = sources.objectAt(i)?.source;
+            if ((source?.track ?? "") === "") {
+                continue;
+            }
+            if (source.playbackStatus === Mpris.PlaybackStatus.Playing) {
+                return source;
+            }
+            paused = paused ?? source;
+        }
+        return paused ?? chosen;
+    }
     readonly property bool available: (player?.track ?? "") !== ""
     readonly property bool playing: player?.playbackStatus === Mpris.PlaybackStatus.Playing
 
@@ -55,5 +75,13 @@ PlasmoidItem {
 
     Mpris.Mpris2Model {
         id: mpris
+    }
+    Instantiator {
+        id: sources
+        model: mpris
+        delegate: QtObject {
+            required property var model
+            readonly property var source: model.container
+        }
     }
 }

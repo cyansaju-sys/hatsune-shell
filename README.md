@@ -258,10 +258,10 @@ Si no hay panel superior, lo crea. Instala lo que falte (el selector de color co
 
 Widget para **KDE Plasma 6** (`src/widgets/control-center/`) que ocupa todo el alto libre de la pantalla. Es opaco, con fondo negro como el panel y el acento del esquema de color activo. Usa las mismas formas redondeadas que el lanzador.
 
-- **Panel:** las apps en segundo plano (clic para abrir, clic derecho para su menú) y los iconos de portapapeles, notificaciones, Wi-Fi y batería, que abren el centro de control. No necesita la bandeja del sistema: guarda el portapapeles y muestra los avisos por su cuenta.
-- **`Meta+V`:** abre el historial del portapapeles (↑ ↓ y Enter para copiar), con miniaturas de las imágenes. `--panel` se lo quita al popup de Klipper.
+- **Panel:** las apps en segundo plano (clic para abrir, clic derecho para su menú) y el icono del portapapeles, que abre su historial, y los de notificaciones, Wi-Fi y batería, que abren el centro de control. No necesita la bandeja del sistema: guarda el portapapeles y muestra los avisos por su cuenta.
+- **`Meta+V`:** abre junto al cursor el historial del portapapeles, con las mismas tarjetas que las notificaciones y buscador (escribe para filtrar; ↑ ↓ y Enter para copiar, Supr para borrar, Esc para cerrar). Lo coloca el script de KWin `hatsune-clipboard`, que instala el mismo `install.sh`. `--panel` le quita el atajo al popup de Klipper.
 - **Inicio:** reproductor (Spotify, navegador…) con carátula y progreso, interruptores, volumen y brillo, accesos a apps (con **+** o clic derecho añades y quitas las que quieras), carpetas y CPU/RAM/disco.
-- **Submenús:** Wi-Fi, Bluetooth, sonido y luz nocturna (flecha o clic derecho), además de notificaciones y portapapeles.
+- **Submenús:** Wi-Fi, Bluetooth, sonido y luz nocturna (flecha o clic derecho), además de notificaciones, que se guardan hasta que las borres.
 
 ```bash
 ./src/widgets/control-center/install.sh           # solo instala el widget
@@ -312,7 +312,7 @@ Widget para **KDE Plasma 6** (`src/widgets/runner/`) que sustituye a KRunner por
 
 Widget para **KDE Plasma 6** (`src/widgets/player/`) para lo que esté sonando (Spotify, navegador, reproductores…), con el mismo fondo negro y acento que los demás.
 
-- **Panel:** título en marquesina y anterior, pausa y siguiente, sin fondo, y una línea de progreso. Clic en el título abre el reproductor, clic central pausa y la rueda cambia el volumen de la app. Si no hay ninguna canción cargada, el widget se oculta.
+- **Panel:** título y anterior, pausa y siguiente, sin fondo. El ancho se ajusta al título hasta un máximo; si no cabe, se desplaza en marquesina. Clic en el título abre el reproductor, clic central pausa y la rueda cambia el volumen de la app. Si no hay ninguna canción cargada, el widget se oculta.
 - **Reproductor:** carátula (también difuminada de fondo), progreso con salto y botones de ±10 s, volumen, aleatorio y repetición. Los controles que la app no admita se ven apagados.
 - **Letra:** el botón «Letra» la muestra sincronizada (clic en una línea para saltar a ella). Sale de [LRCLIB](https://lrclib.net): solo se consulta con la letra abierta y se le envían el artista y el título.
 

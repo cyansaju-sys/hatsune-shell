@@ -3,12 +3,16 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import "components"
 
-// En el panel, sin fondo: título en marquesina con el progreso debajo y controles. Clic en el
-// título abre el reproductor, clic central pausa y la rueda cambia el volumen de la app.
+// En el panel, sin fondo: título y controles, del ancho del título hasta un máximo; a partir de
+// ahí se desplaza en marquesina. Clic en el título abre el reproductor, clic central pausa y la rueda cambia el volumen de la app.
 MouseArea {
     id: compact
 
-    Layout.minimumWidth: root.available ? 310 : 0
+    readonly property int maxWidth: 310
+    // Lo que ocupan aparte del título los márgenes, los huecos y los tres botones
+    readonly property int chrome: 108
+
+    Layout.minimumWidth: root.available ? Math.min(maxWidth, Math.ceil(first.implicitWidth) + chrome) : 0
     Layout.preferredWidth: Layout.minimumWidth
     Layout.maximumWidth: Layout.minimumWidth
     visible: root.available
@@ -81,23 +85,6 @@ MouseArea {
                     target: root
                     function onPlayingChanged() {
                         marquee.restart();
-                    }
-                }
-
-                // Progreso, con el mismo color que el título
-                Rectangle {
-                    anchors.bottom: parent.bottom
-                    width: parent.width
-                    height: 2
-                    radius: 1
-                    visible: root.available && (root.player?.length ?? 0) > 0
-                    color: Qt.alpha(first.color, 0.25)
-
-                    Rectangle {
-                        width: parent.width * Math.min(1, (root.player?.position ?? 0) / Math.max(1, root.player?.length ?? 1))
-                        height: parent.height
-                        radius: 1
-                        color: first.color
                     }
                 }
 

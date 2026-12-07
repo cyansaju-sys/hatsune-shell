@@ -34,20 +34,44 @@ PlasmoidItem {
     // Grosor del panel que contiene el widget; lo informa Compact.qml
     property int panelThickness: 36
 
-    // Vista abierta: home, notifications, clipboard, wifi, bluetooth, audio, nightlight, shortcuts
+    // Vista abierta: home, notifications, wifi, bluetooth, audio, nightlight, shortcuts
     property string view: "home"
 
     preferredRepresentation: compactRepresentation
+    // Meta+V abre el diálogo del portapapeles, no el panel. Plasma despliega el panel igualmente
+    // al pulsar el atajo: mientras dura esta marca se vuelve a plegar
+    activationTogglesExpanded: false
+    Plasmoid.onActivated: {
+        shortcutUsed.restart();
+        showClipboard();
+    }
+    Timer {
+        id: shortcutUsed
+        interval: 300
+    }
+
+    function showClipboard() {
+        expanded = false;
+        clipboardDialog.item?.toggle();
+    }
+
+    Loader {
+        id: clipboardDialog
+        source: "services/ClipboardDialog.qml"
+    }
     toolTipMainText: "Centro de control"
     toolTipSubText: ""
 
     compactRepresentation: Compact {}
     fullRepresentation: Panel {}
 
-    // Atajo global del widget (Meta+V): abre el historial del portapapeles
-    Plasmoid.onActivated: view = "clipboard"
-
-    onExpandedChanged: if (!root.expanded) view = "home"
+    onExpandedChanged: {
+        if (!root.expanded) {
+            view = "home";
+        } else if (shortcutUsed.running) {
+            root.expanded = false;
+        }
+    }
 
     // Portapapeles y avisos propios, para no depender de la bandeja. Cada uno se carga aparte:
     // si Plasma cambia por dentro, solo falla esa parte.
@@ -56,6 +80,12 @@ PlasmoidItem {
     }
     Loader {
         source: "services/NotificationPopups.qml"
+    }
+    // Historial guardado; lo usan la vista de notificaciones y las emergentes
+    readonly property var store: storeLoader.item
+    Loader {
+        id: storeLoader
+        source: "services/NotificationStore.qml"
     }
 
     // La informa HideTray. Con bandeja, los avisos y "No molestar" los lleva Plasma

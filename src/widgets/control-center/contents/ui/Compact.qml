@@ -56,6 +56,8 @@ MouseArea {
         }
         PanelIcon {
             icon: "klipper-symbolic"
+            clickable: true
+            onClicked: root.showClipboard()
         }
         PanelIcon {
             icon: NotificationManager.Server.inhibited ? "notifications-disabled-symbolic" : "notifications-symbolic"

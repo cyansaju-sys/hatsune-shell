@@ -16,6 +16,15 @@ command -v kpackagetool6 &>/dev/null || { echo "Se necesita KDE Plasma 6" >&2; e
 kpackagetool6 --type Plasma/Applet -i "$DIR" 2>/dev/null \
   || kpackagetool6 --type Plasma/Applet -u "$DIR"
 
+# Script de KWin que coloca el diálogo del portapapeles junto al cursor
+KWIN="$DIR/../../kwin/hatsune-clipboard"
+kpackagetool6 --type KWin/Script -i "$KWIN" 2>/dev/null \
+  || kpackagetool6 --type KWin/Script -u "$KWIN"
+kwriteconfig6 --file kwinrc --group Plugins --key hatsune-clipboardEnabled true
+# si ya estaba cargado, se descarga para que KWin lea la versión nueva
+qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript hatsune-clipboard >/dev/null
+qdbus6 org.kde.KWin /KWin reconfigure
+
 if [[ ${1:-} == --panel ]]; then
   conf="$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
   backup="$conf.bak.$(date +%Y%m%d%H%M%S)"

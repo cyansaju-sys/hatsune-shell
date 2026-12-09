@@ -32,8 +32,20 @@ Item {
         showJobs: true
         sortMode: NotificationManager.Notifications.SortByDate
         groupMode: NotificationManager.Notifications.GroupDisabled
-        onRowsInserted: store.sync()
+        // Aplazado para que "rows" ya tenga la fila nueva
+        onRowsInserted: Qt.callLater(store.sync)
         onDataChanged: Qt.callLater(store.sync)
+    }
+
+    // Los detalles de un trabajo se leen como propiedad, nunca con data(): el objeto que devuelve
+    // un método pasa a ser de JavaScript, su recolector lo destruye y plasmashell se cae
+    Instantiator {
+        id: rows
+        model: live
+        delegate: QtObject {
+            required property var model
+            readonly property var details: model.jobDetails
+        }
     }
 
     Component.onCompleted: {
@@ -57,7 +69,8 @@ Item {
     }
 
     function value(index, role) {
-        return live.data(index, NotificationManager.Notifications[role]);
+        // El índice puede ser de otro modelo, como el de las ventanas emergentes, o no ser válido
+        return index.model?.data(index, NotificationManager.Notifications[role]);
     }
 
     function keyOf(index) {
@@ -106,7 +119,7 @@ Item {
         };
     }
 
-    function read(index) {
+    function read(index, jobDetails) {
         const text = role => String(value(index, role) ?? "");
         const record = {
             key: keyOf(index),
@@ -123,7 +136,7 @@ Item {
         };
         if (value(index, "TypeRole") === NotificationManager.Notifications.JobType) {
             Object.assign(record, jobInfo(record.summary, record.body, value(index, "JobStateRole"),
-                value(index, "JobErrorRole"), value(index, "JobDetailsRole")));
+                value(index, "JobErrorRole"), jobDetails));
             record.url = "";
         } else {
             record.url = webUrl(record);
@@ -142,7 +155,7 @@ Item {
             const index = live.index(i, 0);
             // Los trabajos en curso no se guardan: entran al historial cuando terminan
             if (!value(index, "TransientRole") && !isRunningJob(index)) {
-                found.push(read(index));
+                found.push(read(index, rows.objectAt(i)?.details));
             }
         }
         found.sort((a, b) => a.created - b.created);

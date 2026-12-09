@@ -117,6 +117,18 @@ PlasmoidItem {
                     // Etiqueta nativa de Plasma: sale fuera del panel y con un solo borde
                     mainText: model.display ?? ""
                     location: Plasmoid.location
+                    // Con ventanas abiertas, miniaturas en vez de la etiqueta
+                    mainItem: running ? preview : null
+                    interactive: running
+                    onToolTipVisibleChanged: visible => preview.shown = visible
+
+                    property Item windowPreview: WindowPreview {
+                        id: preview
+                        tasks: root.tasksModel
+                        row: task.index
+                        task: task.model
+                        onPicked: task.hideImmediately()
+                    }
 
                     MouseArea {
                         id: area

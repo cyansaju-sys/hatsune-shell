@@ -134,8 +134,9 @@ FocusScope {
         root.expanded = false;
     }
 
+    // Siempre activo: la suscripción a un sensor se comparte en plasmashell y, si se
+    // desactiva al cerrar el popup, congela los mismos sensores en otros widgets del panel
     component Reading: Sensors.Sensor {
-        enabled: root.expanded
         updateRateLimit: 2000
     }
 

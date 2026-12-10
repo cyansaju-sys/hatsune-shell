@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "hatsune.dock",
+        "Name": "Hatsune Dock",
+        "Description": "Apps fijadas y ventanas abiertas, con zoom al pasar el ratón",
+        "Icon": "preferences-system-windows",
+        "Authors": [{ "Name": "cyansaju" }],
+        "License": "MIT",
+        "Version": "0.1"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "plasma-devel@kde.org",
+                "Name": "KDE Visual Design Group"
+            }
+        ],
+        "Category": "",
+        "Description": "Hatsune, basado en Breeze del KDE VDG",
+        "Id": "org.hatsune.desktop",
+        "License": "GPLv2+",
+        "Name": "Hatsune",
+        "Website": "https://www.kde.org"
+    }
+}

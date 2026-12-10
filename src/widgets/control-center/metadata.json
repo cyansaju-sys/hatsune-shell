@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "hatsune.controlcenter",
+        "Name": "Hatsune Control Center",
+        "Description": "Centro de control a todo el alto con los colores del panel",
+        "Icon": "preferences-system-symbolic",
+        "Authors": [{ "Name": "cyansaju" }],
+        "License": "MIT",
+        "Version": "0.1"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

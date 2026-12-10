@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Id": "hatsune.launcher",
+        "Name": "Hatsune Launcher",
+        "Description": "Lanzador de aplicaciones con los colores del panel",
+        "Icon": "view-app-grid-symbolic",
+        "Category": "Application Launchers",
+        "Authors": [{ "Name": "cyansaju" }],
+        "License": "MIT",
+        "Version": "0.1"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

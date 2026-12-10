@@ -17,7 +17,14 @@
 [kitty](#-kitty) ·
 [zsh](#-zsh) ·
 [miku-login](#-miku-login-tema-sddm) ·
-[HyprKWin](#-hyprkwin-tiling-para-kwin)
+[HyprKWin](#-hyprkwin-tiling-para-kwin) ·
+[Centro de control](#%EF%B8%8F-centro-de-control) ·
+[Lanzador](#-lanzador-de-aplicaciones) ·
+[Buscador](#-buscador) ·
+[Reproductor](#-reproductor) ·
+[Calendario](#-calendario) ·
+[Monitor](#-monitor-del-sistema) ·
+[Dock](#-dock)
 
 </div>
 
@@ -33,8 +40,8 @@ git clone https://github.com/cyansaju-sys/hatsune-shell.git && cd hatsune-shell 
 
 | Comando | Qué hace |
 |---|---|
-| `./install.sh` | Copia `fastfetch` y `kitty` a `~/.config/` (con backup de lo existente) e instala `hyprkwin` si hay KDE Plasma 6 |
-| `./install.sh --hyprkwin` | Instala **solo** HyprKWin; no toca `fastfetch` ni `kitty` |
+| `./install.sh` | Copia `fastfetch` y `kitty` a `~/.config/` (con backup de lo existente), instala los iconos Fluent (AUR) si faltan e instala `hyprkwin` si hay KDE Plasma 6 |
+| `./install.sh --hyprkwin` | Instala **solo** HyprKWin; no toca `fastfetch`, `kitty` ni los iconos |
 
 > 🛡️ Antes de sobrescribir, el script guarda tu configuración actual como `<carpeta>.bak.<fecha>`.
 
@@ -64,7 +71,7 @@ apt install fastfetch
 **Instalación manual** (incluida en `./install.sh`)
 ```bash
 mkdir -p ~/.config/fastfetch
-cp -r conf/fastfetch ~/.config/fastfetch
+cp -r src/terminal/fastfetch ~/.config/fastfetch
 ```
 
 </details>
@@ -117,7 +124,7 @@ apt install kitty
 **Instalación manual** (incluida en `./install.sh`)
 ```bash
 mkdir -p ~/.config/kitty
-cp -r conf/kitty ~/.config/kitty
+cp -r src/terminal/kitty ~/.config/kitty
 ```
 
 </details>
@@ -154,7 +161,7 @@ cp -r conf/kitty ~/.config/kitty
 Configuración de `~/.zshrc` para ejecutar fastfetch **solo en la primera ventana de Kitty**. Las ventanas siguientes no lo muestran, y si se cierra la que lo ejecutó, la próxima vuelve a mostrarlo.
 
 ```bash
-cat conf/zsh/zshconf >> ~/.zshrc
+cat src/terminal/zsh/zshconf >> ~/.zshrc
 ```
 
 <details>
@@ -198,15 +205,15 @@ fi
 
 ![miku-login](./docs/capturas/miku-login.png)
 
-Tema de login para SDDM (Qt6) con panel lateral izquierdo (reloj, fecha, selector de usuario, contraseña y sesión) y fondo ilustrado. Vive en `miku-login/`.
+Tema de login para SDDM (Qt6) con panel lateral izquierdo (reloj, fecha, selector de usuario, contraseña y sesión) y fondo ilustrado. Vive en `src/sddm/miku-login/`.
 
 El tema **no** se instala con el `./install.sh` principal; tiene su propio script, que por defecto solo copia el tema a `/usr/share/sddm/themes/miku-login` sin activarlo:
 
 ```bash
-./miku-login/install.sh            # solo copia el tema
-./miku-login/install.sh --test     # previsualiza en una ventana
-./miku-login/install.sh --enable   # copia y activa (con backup del conf previo)
-./miku-login/install.sh --disable  # vuelve al tema anterior
+./src/sddm/miku-login/install.sh            # solo copia el tema
+./src/sddm/miku-login/install.sh --test     # previsualiza en una ventana
+./src/sddm/miku-login/install.sh --enable   # copia y activa (con backup del conf previo)
+./src/sddm/miku-login/install.sh --disable  # vuelve al tema anterior
 ```
 
 ---
@@ -215,7 +222,7 @@ El tema **no** se instala con el `./install.sh` principal; tiene su propio scrip
 
 ![tiling](./docs/capturas/tiling.png)
 
-Script de tiling para **KDE Plasma 6** inspirado en Hyprland (`hyprkwin/`). Las ventanas se acomodan solas en mosaico, con gaps y proporciones que se ajustan arrastrando los bordes.
+Script de tiling para **KDE Plasma 6** inspirado en Hyprland (`src/kwin/hyprkwin/`). Las ventanas se acomodan solas en mosaico, con gaps y proporciones que se ajustan arrastrando los bordes.
 
 ```bash
 ./install.sh --hyprkwin
@@ -232,6 +239,140 @@ Script de tiling para **KDE Plasma 6** inspirado en Hyprland (`hyprkwin/`). Las 
 | `Meta+Ctrl+R` | Reorganizar las ventanas |
 
 📖 Lista completa de atajos, ratón e instalación manual en [docs/comandos.md](./docs/comandos.md).
+
+---
+
+## 🧩 Panel superior
+
+`src/plasma/panel/` guarda el panel superior completo: paginador de escritorios, CatWalk (CPU), monitor, selector de color, reloj centrado, reproductor, centro de control, lanzador, buscador y el aspecto de Panel Colorizer (`colorizer.json`).
+
+```bash
+./src/plasma/panel/install.sh
+```
+
+Si no hay panel superior, lo crea. Instala lo que falte (el selector de color con `kdeplasma-addons`; Panel Colorizer y CatWalk desde AUR, con `yay`, `paru` o, si no tienes ninguno, `makepkg`; [Plasma Gnome Pager](https://github.com/KenanSalar/plasma-gnome-pager) desde sus releases) y los widgets de Hatsune, quita del panel superior los widgets que no estén en la lista, desactiva KRunner y reinicia `plasmashell`. Antes guarda una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
+## 🎛️ Centro de control
+
+Widget para **KDE Plasma 6** (`src/widgets/control-center/`) que ocupa todo el alto libre de la pantalla. Es opaco, con fondo negro como el panel y el acento del esquema de color activo. Usa las mismas formas redondeadas que el lanzador.
+
+- **Panel:** las apps en segundo plano (clic para abrir, clic derecho para su menú) y el icono del portapapeles, que abre su historial, y los de notificaciones, Wi-Fi y batería, que abren el centro de control. No necesita la bandeja del sistema: guarda el portapapeles y muestra los avisos por su cuenta.
+- **`Meta+V`:** abre junto al cursor el historial del portapapeles, con las mismas tarjetas que las notificaciones y buscador (escribe para filtrar; ↑ ↓ y Enter para copiar, Supr para borrar, Esc para cerrar). Lo coloca el script de KWin `hatsune-clipboard`, que instala el mismo `install.sh`. `--panel` le quita el atajo al popup de Klipper.
+- **Inicio:** reproductor (Spotify, navegador…) con carátula y progreso, interruptores, volumen y brillo, accesos a apps (con **+** o clic derecho añades y quitas las que quieras), carpetas y CPU/RAM/disco.
+- **Submenús:** Wi-Fi, Bluetooth, sonido y luz nocturna (flecha o clic derecho), además de notificaciones, que se guardan hasta que las borres.
+
+```bash
+./src/widgets/control-center/install.sh           # solo instala el widget
+./src/widgets/control-center/install.sh --panel   # además lo coloca en el panel superior
+```
+
+`--panel` quita los widgets sueltos de portapapeles, notificaciones y otros centros de control. Reinicia `plasmashell` y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
+## 🚀 Lanzador de aplicaciones
+
+Widget para **KDE Plasma 6** (`src/widgets/launcher/`) con el mismo fondo negro y acento que el centro de control, una cabecera de Miku, tu foto y un saludo.
+
+- **Búsqueda:** escribe para buscar apps, archivos y más; ↑ ↓ para elegir y Enter para abrir.
+- **Favoritos y Todas las apps:** tarjetas o lista (`Tab` cambia de vista, clic derecho añade o quita de favoritos).
+- **Sesión:** bloquear, suspender, cerrar sesión, reiniciar y apagar.
+- **Clic derecho en el icono:** «Editar aplicaciones…» abre el editor de menús de KDE.
+
+```bash
+./src/widgets/launcher/install.sh           # solo instala el widget
+./src/widgets/launcher/install.sh --panel   # además sustituye el lanzador del panel superior
+```
+
+`--panel` quita Andromeda, Kickoff o Kicker del panel superior y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
+## 🔍 Buscador
+
+Widget para **KDE Plasma 6** (`src/widgets/runner/`) que sustituye a KRunner por un buscador al estilo de los de Hyprland (rofi): centrado, opaco y sin oscurecer la pantalla, con borde con el acento y manejado con el teclado. No ocupa sitio en el panel.
+
+- **`Alt+Espacio`, `Alt+F2` o la tecla Buscar** (los atajos de KRunner): abren y cierran. Sin escribir muestra todas las apps; al escribir, apps, archivos, atajos y demás resultados de KRunner, cada uno con su categoría.
+- **Escribir en el escritorio:** sin ninguna ventana enfocada, empieza a teclear y el buscador se abre con ese texto. Lo hace un servicio de usuario (`hatsune-runner-keys`, necesita `python-dbus` y `python-gobject`) que ocupa el sitio de KRunner.
+- **Teclado:** ↑ ↓ (o `Tab`, `Ctrl+J`/`K`, `Ctrl+N`/`P`) para elegir, Enter para abrir y `Esc` para cerrar. Un clic fuera también cierra.
+
+```bash
+./src/widgets/runner/install.sh             # solo instala el widget
+./src/widgets/runner/install.sh --panel     # además desactiva KRunner y lo sustituye
+./src/widgets/runner/install.sh --restore   # vuelve a KRunner
+```
+
+`--panel` desactiva el servicio de KRunner y le quita sus atajos (incluido `Alt+Mayús+F2`, ejecutar el portapapeles, que el buscador no tiene), reinicia `plasmashell` y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
+## 🎵 Reproductor
+
+Widget para **KDE Plasma 6** (`src/widgets/player/`) para lo que esté sonando (Spotify, navegador, reproductores…), con el mismo fondo negro y acento que los demás.
+
+- **Panel:** título y anterior, pausa y siguiente, sin fondo. El ancho se ajusta al título hasta un máximo; si no cabe, se desplaza en marquesina. Clic en el título abre el reproductor, clic central pausa y la rueda cambia el volumen de la app. Si no hay ninguna canción cargada, el widget se oculta.
+- **Reproductor:** carátula (también difuminada de fondo), progreso con salto y botones de ±10 s, volumen, aleatorio y repetición. Los controles que la app no admita se ven apagados.
+- **Letra:** el botón «Letra» la muestra sincronizada (clic en una línea para saltar a ella). Sale de [LRCLIB](https://lrclib.net): solo se consulta con la letra abierta y se le envían el artista y el título.
+
+```bash
+./src/widgets/player/install.sh           # solo instala el widget
+./src/widgets/player/install.sh --panel   # además lo coloca en el panel superior
+```
+
+`--panel` no quita ningún widget y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
+## 📅 Calendario
+
+Widget para **KDE Plasma 6** (`src/widgets/calendar/`) con el mismo fondo negro y acento que los demás.
+
+- **Panel:** la hora, sin fondo; clic para abrir el calendario.
+- **Formato de hora:** en las preferencias del widget (clic derecho → Configurar): según el sistema, 24 horas o 12 horas con o sin AM/PM, y segundos opcionales.
+- **Calendario:** en vertical y por tarjetas, con vistas de días, meses y años (la rueda o las flechas avanzan), botón «Hoy» y pin para dejarlo abierto. Con las flechas del teclado cambias de día.
+- **Eventos:** los del día elegido, a partir de los plugins de calendario de Plasma: por ahora los festivos.
+
+```bash
+./src/widgets/calendar/install.sh           # solo instala el widget
+./src/widgets/calendar/install.sh --panel   # además sustituye el reloj del panel superior
+```
+
+`--panel` quita el reloj digital del panel superior, pone este en su sitio y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
+## 📊 Monitor del sistema
+
+Widget para **KDE Plasma 6** (`src/widgets/monitor/`) con el mismo fondo negro y acento que los demás.
+
+- **Panel:** memoria usada y uso de la GPU, sin fondo; clic para abrir el monitor.
+- **Monitor:** tarjetas plegables de temperatura, ventilador, memoria, procesador, batería, sistema, red, almacenamiento y GPU. Las de lo que el equipo no tenga (ventilador, batería) se ocultan.
+- **Accesos:** monitor del sistema, información del equipo y pin para dejarlo abierto.
+
+```bash
+./src/widgets/monitor/install.sh           # solo instala el widget
+./src/widgets/monitor/install.sh --panel   # además lo coloca en el panel superior
+```
+
+`--panel` quita KVitals y pone este en su sitio (si no estaba, lo añade) y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
+
+---
+
+## 🚢 Dock
+
+Widget para **KDE Plasma 6** (`src/widgets/dock/`) que sustituye al gestor de tareas de solo iconos.
+
+- **Apps:** las fijadas y las abiertas, agrupadas por aplicación, con zoom al pasar el ratón.
+- **Ratón:** clic abre, enfoca o minimiza; clic central abre otra ventana; clic derecho abre el menú: controles de música, lista de ventanas, nueva ventana, fijar, minimizar, maximizar, pantalla completa, mantener encima, mover de escritorio y cerrar.
+
+```bash
+./src/widgets/dock/install.sh           # solo instala el widget
+./src/widgets/dock/install.sh --panel   # además sustituye el dock de los paneles inferiores
+```
+
+`--panel` conserva las apps fijadas, quita el borde de Panel Colorizer, ajusta el alto del panel a 46 px y guarda antes una copia como `plasma-org.kde.plasma.desktop-appletsrc.bak.<fecha>`.
 
 ---
 

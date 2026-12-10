@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Description": "Decoración de ventanas Hatsune, basada en Breeze",
+        "EnabledByDefault": true,
+        "Name": "Hatsune"
+    },
+    "X-KDE-ConfigModule": "kcm_hatsunedecoration",
+    "org.kde.kdecoration3": {
+        "blur": false,
+        "recommendedBorderSize": "None",
+        "styles": [
+            "shadow",
+            "titled"
+        ]
+    }
+}

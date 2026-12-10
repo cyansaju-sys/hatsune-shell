@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "hatsune-clipboard",
+        "Name": "Hatsune Portapapeles",
+        "Description": "Coloca junto al cursor el diálogo del portapapeles del centro de control",
+        "Authors": [{ "Name": "cyansaju" }],
+        "License": "MIT",
+        "Version": "0.1"
+    },
+    "KPackageStructure": "KWin/Script",
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

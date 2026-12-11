@@ -271,7 +271,7 @@ def controles():
         for nombre, forma in (("normal", NADA), ("hover", REALZADO), ("focus", SELECCIONADO),
                               ("minimized", NADA), ("attention", tinte("NegativeText", 0.4)),
                               ("progress", tinte("Highlight", 0.4))):
-            estados.append((lado + nombre, 10, forma, (4, 4 if nombre == "normal" else 3)))
+            estados.append((lado + nombre, 14, forma, (4, 4 if nombre == "normal" else 3)))
     # Marca de las ventanas agrupadas
     grupos = [f'<rect id="group-expander-{lado}" x="{150}" y="{20 + i * 16}" rx="2" '
               f'width="{12 if lado in ("top", "bottom") else 4}" height="{4 if lado in ("top", "bottom") else 12}" {ACENTO}/>'

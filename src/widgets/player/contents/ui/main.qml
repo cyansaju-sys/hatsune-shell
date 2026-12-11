@@ -12,9 +12,17 @@ PlasmoidItem {
     Kirigami.Theme.inherit: false
     Kirigami.Theme.colorSet: Kirigami.Theme.View
 
-    readonly property color bg: Kirigami.Theme.backgroundColor
-    readonly property color fg: Kirigami.Theme.textColor
-    readonly property color accent: Kirigami.Theme.highlightColor
+    // Panel Colorizer cambia el color de texto del tema de la raíz al desplegar el widget,
+    // y llegaba al popup. Los colores se leen de este elemento, que no toca
+    Item {
+        id: scheme
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+    }
+
+    readonly property color bg: scheme.Kirigami.Theme.backgroundColor
+    readonly property color fg: scheme.Kirigami.Theme.textColor
+    readonly property color accent: scheme.Kirigami.Theme.highlightColor
     // Iconos sobre el acento. Casi negro: con #000000 puro Kirigami.Icon podría no teñirlos
     readonly property color accentText: "#050505"
     readonly property color card: mix(fg, 0.08)

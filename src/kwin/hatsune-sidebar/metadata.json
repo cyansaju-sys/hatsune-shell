@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Id": "hatsune-sidebar",
+        "Name": "Hatsune Panel lateral",
+        "Description": "Desliza desde la derecha el centro de control de Hatsune al abrirlo y cerrarlo",
+        "Category": "Appearance",
+        "Authors": [{ "Name": "cyansaju" }],
+        "License": "MIT",
+        "Version": "0.1",
+        "EnabledByDefault": false
+    },
+    "KPackageStructure": "KWin/Effect",
+    "X-KDE-Ordering": 50,
+    "X-Plasma-API": "javascript"
+}

@@ -23,7 +23,16 @@ kpackagetool6 --type KWin/Script -i "$KWIN" 2>/dev/null \
 kwriteconfig6 --file kwinrc --group Plugins --key hatsune-clipboardEnabled true
 # si ya estaba cargado, se descarga para que KWin lea la versión nueva
 qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript hatsune-clipboard >/dev/null
+
+# Efecto de KWin que desliza el centro de control desde la derecha al abrirlo y cerrarlo
+EFFECT="$DIR/../../kwin/hatsune-sidebar"
+kpackagetool6 --type KWin/Effect -i "$EFFECT" 2>/dev/null \
+  || kpackagetool6 --type KWin/Effect -u "$EFFECT"
+kwriteconfig6 --file kwinrc --group Plugins --key hatsune-sidebarEnabled true
+# se descarga y se vuelve a cargar para que KWin lea la versión nueva
+qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect hatsune-sidebar >/dev/null
 qdbus6 org.kde.KWin /KWin reconfigure
+qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect hatsune-sidebar >/dev/null
 
 if [[ ${1:-} == --panel ]]; then
   conf="$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"

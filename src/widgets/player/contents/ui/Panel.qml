@@ -30,10 +30,14 @@ Item {
         player.position = Math.max(0, Math.min(player.length || target, target));
     }
 
-    // Sobresale para cubrir el marco translúcido de Plasma; la ventana recorta lo que sobra
+    // Dentro del marco de Plasma (opaco y del mismo color) para conservar sus esquinas de abajo
+    // redondeadas; el radio es el del marco (14) menos su margen (4). Arriba, pegado al panel,
+    // sobresale y deja las esquinas rectas
     Rectangle {
         anchors.fill: parent
-        anchors.margins: -16
+        anchors.topMargin: -16
+        bottomLeftRadius: 10
+        bottomRightRadius: 10
         color: root.bg
     }
 
@@ -41,25 +45,42 @@ Item {
     Image {
         id: backdrop
         anchors.fill: parent
-        anchors.margins: -16
         visible: false
         source: panel.player?.artUrl ?? ""
         sourceSize: Qt.size(128, 128)
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
     }
-    MultiEffect {
-        anchors.fill: backdrop
-        source: backdrop
-        visible: backdrop.status === Image.Ready
-        autoPaddingEnabled: false
-        blurEnabled: true
-        blur: 1
-        blurMax: 64
+    // Recortada como el fondo para no tapar las esquinas de abajo del popup
+    Item {
+        anchors.fill: parent
+        layer.enabled: true
+        layer.effect: MultiEffect {
+            maskEnabled: true
+            maskSource: backdropMask
+        }
+
+        MultiEffect {
+            anchors.fill: parent
+            source: backdrop
+            visible: backdrop.status === Image.Ready
+            autoPaddingEnabled: false
+            blurEnabled: true
+            blur: 1
+            blurMax: 64
+        }
+        Rectangle {
+            anchors.fill: parent
+            color: Qt.alpha(root.bg, 0.65)
+        }
     }
     Rectangle {
-        anchors.fill: backdrop
-        color: Qt.alpha(root.bg, 0.65)
+        id: backdropMask
+        anchors.fill: parent
+        bottomLeftRadius: 10
+        bottomRightRadius: 10
+        visible: false
+        layer.enabled: true
     }
 
     Keys.onEscapePressed: event => {

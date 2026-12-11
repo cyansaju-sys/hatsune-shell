@@ -96,7 +96,7 @@ MouseArea {
                         id: first
                         height: parent.height
                         text: marquee.text
-                        color: root.fg
+                        color: Kirigami.Theme.textColor
                         elide: Text.ElideNone
                         font.bold: true
                     }
@@ -106,7 +106,7 @@ MouseArea {
                         height: parent.height
                         visible: marquee.overflows
                         text: marquee.text
-                        color: root.fg
+                        color: Kirigami.Theme.textColor
                         elide: Text.ElideNone
                         font.bold: true
                     }

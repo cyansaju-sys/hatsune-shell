@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasma5support as P5Support
 import org.kde.taskmanager as TaskManager
 import org.kde.plasma.private.mpris as Mpris
 import "components"
@@ -14,13 +15,58 @@ PlasmoidItem {
     Kirigami.Theme.inherit: false
     Kirigami.Theme.colorSet: Kirigami.Theme.View
 
-    readonly property color fg: Kirigami.Theme.textColor
-    readonly property color accent: Kirigami.Theme.highlightColor
-    readonly property color alert: Kirigami.Theme.negativeTextColor
+    // Panel Colorizer cambia el color de texto del tema de la raíz al desplegar el widget,
+    // y llegaba al popup. Los colores se leen de este elemento, que no toca
+    Item {
+        id: scheme
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+    }
+
+    readonly property color fg: scheme.Kirigami.Theme.textColor
+    readonly property color accent: scheme.Kirigami.Theme.highlightColor
+    readonly property color alert: scheme.Kirigami.Theme.negativeTextColor
 
     // Icono bajo el ratón, para agrandar también a sus vecinos; -1 si no hay ninguno
     property int hovered: -1
     readonly property int iconSize: Math.round(Math.min(height, 64) * 0.75)
+
+    // Kirigami.Icon no se entera de que cambia el tema de iconos: se vigila y se recargan
+    property string iconTheme: ""
+    property bool reloadIcons: false
+
+    onIconThemeChanged: {
+        reloadIcons = true;
+        Qt.callLater(() => reloadIcons = false);
+    }
+
+    P5Support.DataSource {
+        id: themeProbe
+        engine: "executable"
+        onNewData: (source, data) => {
+            disconnectSource(source);
+            const theme = String(data.stdout).trim();
+            if (theme !== "") {
+                root.iconTheme = theme;
+            }
+        }
+    }
+
+    Timer {
+        interval: 10000
+        repeat: true
+        running: true
+        triggeredOnStart: true
+        // El comentario hace única la fuente: el motor ignora una ya conectada
+        onTriggered: themeProbe.connectSource("kreadconfig6 --group Icons --key Theme # " + Date.now())
+    }
+
+    // Al pasar de un icono a otro no se suelta el realce: evita el rebote de los vecinos
+    Timer {
+        id: leave
+        interval: 80
+        onTriggered: root.hovered = -1
+    }
 
     readonly property alias tasksModel: tasks
     readonly property alias desktopInfo: desktops
@@ -136,8 +182,11 @@ PlasmoidItem {
                         hoverEnabled: true
                         acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
 
-                        onEntered: root.hovered = task.index
-                        onExited: if (root.hovered === task.index) root.hovered = -1
+                        onEntered: {
+                            leave.stop();
+                            root.hovered = task.index;
+                        }
+                        onExited: if (root.hovered === task.index) leave.restart()
                         onClicked: mouse => {
                             task.hideImmediately();
                             if (mouse.button === Qt.RightButton) {
@@ -154,13 +203,15 @@ PlasmoidItem {
                         anchors.centerIn: parent
                         width: root.iconSize
                         height: width
-                        source: task.model.decoration
+                        source: root.reloadIcons ? "" : task.model.decoration
                         // Si no, baja al tamaño estándar inferior (22, 32…) y deja mucho hueco
                         roundToIconSize: false
+                        smooth: true
+                        transformOrigin: Item.Bottom
                         scale: area.pressed ? 1 : [1.25, 1.1, 1][task.distance]
 
                         Behavior on scale {
-                            NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
+                            NumberAnimation { duration: 110; easing.type: Easing.OutQuad }
                         }
                     }
 

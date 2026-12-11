@@ -20,7 +20,7 @@ MouseArea {
         id: time
         anchors.centerIn: parent
         text: root.formatTime(root.now, Plasmoid.configuration.showSeconds)
-        color: root.fg
+        color: Kirigami.Theme.textColor
         font.family: Kirigami.Theme.fixedWidthFont.family
         font.pointSize: 12
         font.bold: true

@@ -44,8 +44,14 @@ Item {
     BatteryControlModel {
         id: battery
     }
-    Appear {
-        items: [content]
+    // La entrada la hace el efecto de KWin hatsune-sidebar: desliza la ventana entera desde la
+    // derecha. Se quita el deslizamiento de Plasma (de arriba abajo, porque el panel está arriba).
+    // Sin animación propia: un fundido del contenedor se aplica a cada hijo y altera los colores
+    Binding {
+        target: panel.Window.window
+        property: "animated"
+        value: false
+        when: panel.Window.window !== null
     }
 
     ColumnLayout {

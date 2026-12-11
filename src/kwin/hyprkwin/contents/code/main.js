@@ -178,7 +178,11 @@ function retile(skip) {
                 // oculta la barra de título (solo si la ventana tiene decoración del servidor)
                 if (CFG.hideTitlebar && !w.noBorder) { w.noBorder = true; hidden.add(w); }
                 const frame = { x: r.x + i, y: r.y + i, width: r.width - 2 * i, height: r.height - 2 * i };
-                w.frameGeometry = frame;
+                // Sin cambios no se reasigna: cada asignación fuerza a la ventana a reconfigurarse
+                const cur = w.frameGeometry;
+                if (cur.x !== frame.x || cur.y !== frame.y || cur.width !== frame.width || cur.height !== frame.height) {
+                    w.frameGeometry = frame;
+                }
                 info.set(w, { frame: frame, rect: r, meta: lay.meta[idx] });
             });
         }

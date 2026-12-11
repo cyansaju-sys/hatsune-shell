@@ -70,10 +70,14 @@ FocusScope {
         }
     }
 
-    // Sobresale para cubrir el marco translúcido de Plasma; la ventana recorta lo que sobra
+    // Dentro del marco de Plasma (opaco y del mismo color) para conservar sus esquinas de abajo
+    // redondeadas; el radio es el del marco (14) menos su margen (4). Arriba, pegado al panel,
+    // sobresale y deja las esquinas rectas
     Rectangle {
         anchors.fill: parent
-        anchors.margins: -16
+        anchors.topMargin: -16
+        bottomLeftRadius: 10
+        bottomRightRadius: 10
         color: root.bg
     }
 

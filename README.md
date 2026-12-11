@@ -256,7 +256,7 @@ Si no hay panel superior, lo crea. Instala lo que falte (el selector de color co
 
 ## 🎛️ Centro de control
 
-Widget para **KDE Plasma 6** (`src/widgets/control-center/`) que ocupa todo el alto libre de la pantalla. Es opaco, con fondo negro como el panel y el acento del esquema de color activo. Usa las mismas formas redondeadas que el lanzador.
+Widget para **KDE Plasma 6** (`src/widgets/control-center/`) que ocupa todo el alto libre de la pantalla. Es opaco, con fondo negro como el panel y el acento del esquema de color activo. Usa las mismas formas redondeadas que el lanzador. Al abrirse entra deslizándose desde la derecha, y al cerrarse sale por ese lado. Lo hace el efecto de KWin `hatsune-sidebar`, que instala el mismo `install.sh`.
 
 - **Panel:** las apps en segundo plano (clic para abrir, clic derecho para su menú) y el icono del portapapeles, que abre su historial, y los de notificaciones, Wi-Fi y batería, que abren el centro de control. No necesita la bandeja del sistema: guarda el portapapeles y muestra los avisos por su cuenta.
 - **`Meta+V`:** abre junto al cursor el historial del portapapeles, con las mismas tarjetas que las notificaciones y buscador (escribe para filtrar; ↑ ↓ y Enter para copiar, Supr para borrar, Esc para cerrar). Lo coloca el script de KWin `hatsune-clipboard`, que instala el mismo `install.sh`. `--panel` le quita el atajo al popup de Klipper.

@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Comprobar sintaxis de scripts",
+      "description": "Al guardar un .sh ejecuta bash -n para detectar errores de sintaxis.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.sh$",
+      "action": { "type": "command", "command": "bash -n \"$FILE\"" },
+      "timeout": 10,
+      "enabled": false
+    },
+    {
+      "name": "Comprobar copias de componentes",
+      "description": "Al guardar un componente QML avisa si sus copias en otros widgets se han desviado.",
+      "trigger": "PostFileSave",
+      "matcher": "src/widgets/.*/components/.*\\.qml$",
+      "action": { "type": "command", "command": "./src/widgets/comprobar-copias.sh" },
+      "timeout": 15,
+      "enabled": false
+    }
+  ]
+}

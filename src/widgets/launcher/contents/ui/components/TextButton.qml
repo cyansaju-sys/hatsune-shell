@@ -8,7 +8,7 @@ Rectangle {
 
     implicitWidth: label.implicitWidth + 20
     implicitHeight: 28
-    radius: 8
+    radius: height / 2
     color: area.containsMouse ? root.raised : root.card
 
     Label {

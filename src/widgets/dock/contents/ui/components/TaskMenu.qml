@@ -34,6 +34,21 @@ QtObject {
         return item;
     }
 
+    // Comprueba que un reproductor de MPRIS sea usable antes de leer sus propiedades.
+    // Algunos reproductores envían metadatos malformados por D-Bus y libkmpris puede
+    // devolver un QObject inválido, lo que derriba plasmashell al acceder a track,
+    // canControl, etc.
+    function esReproductorValido(player) {
+        if (!player) {
+            return false;
+        }
+        try {
+            return (player.track ?? "") !== "";
+        } catch (e) {
+            return false;
+        }
+    }
+
     function separator() {
         add(menu, "", "", null, { separator: true });
     }
@@ -52,15 +67,25 @@ QtObject {
         const isWindow = task.IsWindow === true || isGroup;
         const launcher = task.LauncherUrlWithoutIcon;
 
-        const player = players.playerForLauncherUrl(launcher, task.AppPid ?? 0);
-        if (player?.canControl) {
-            if (player.track) {
-                add(menu, player.track, "", null, { section: true });
+        // Acceso defensivo a MPRIS: un reproductor corrupto no debe derribar el menú.
+        let player = null;
+        try {
+            player = players.playerForLauncherUrl(launcher, task.AppPid ?? 0);
+        } catch (e) {
+            player = null;
+        }
+        if (esReproductorValido(player) && player.canControl) {
+            try {
+                if (player.track) {
+                    add(menu, player.track, "", null, { section: true });
+                }
+                add(menu, "Anterior", "media-skip-backward", () => player.Previous(), { enabled: player.canGoPrevious });
+                add(menu, "Reproducir o pausar", "media-playback-start", () => player.PlayPause());
+                add(menu, "Siguiente", "media-skip-forward", () => player.Next(), { enabled: player.canGoNext });
+                separator();
+            } catch (e) {
+                // Si algún control de este reproductor falla, se omite el resto de acciones de música
             }
-            add(menu, "Anterior", "media-skip-backward", () => player.Previous(), { enabled: player.canGoPrevious });
-            add(menu, "Reproducir o pausar", "media-playback-start", () => player.PlayPause());
-            add(menu, "Siguiente", "media-skip-forward", () => player.Next(), { enabled: player.canGoNext });
-            separator();
         }
 
         if (isGroup) {

@@ -42,6 +42,11 @@ git clone https://github.com/cyansaju-sys/hatsune-shell.git && cd hatsune-shell 
 |---|---|
 | `./install.sh` | Copia `fastfetch` y `kitty` a `~/.config/` (con backup de lo existente), instala los iconos Fluent (AUR) si faltan e instala `hyprkwin` si hay KDE Plasma 6 |
 | `./install.sh --hyprkwin` | Instala **solo** HyprKWin; no toca `fastfetch`, `kitty` ni los iconos |
+| `./install-todo.sh` | Ejecuta `install.sh` e instala todos los widgets de `src/widgets/` (un fallo no detiene al resto) |
+| `./install-todo.sh --panel` | Lo mismo, y además coloca cada widget en el panel (modifica el escritorio en uso) |
+| `./src/widgets/comprobar-copias.sh` | Avisa si los componentes QML comunes (`Tile`, `Label`…) copiados en cada widget se han desviado |
+
+> El panel y el login tienen su propio instalador: `src/plasma/panel/install.sh` y `src/sddm/miku-login/install.sh`.
 
 > 🛡️ Antes de sobrescribir, el script guarda tu configuración actual como `<carpeta>.bak.<fecha>`.
 

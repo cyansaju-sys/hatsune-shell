@@ -36,17 +36,35 @@ PlasmoidItem {
 
     // Lo que está sonando (Spotify, navegador…), a través de MPRIS
     readonly property alias players: mpris
+    // Comprueba que un origen de MPRIS sea un objeto usable antes de leer sus propiedades.
+    // Algunos reproductores (Chrome, Spotify…) envían metadatos malformados por D-Bus y
+    // libkmpris puede envolver un QObject inválido, lo que derriba plasmashell al acceder
+    // a track, playbackStatus, etc. Si algo falla, se ignora ese origen.
+    function esReproductorValido(source) {
+        if (!source) {
+            return false;
+        }
+        try {
+            return (source.track ?? "") !== "";
+        } catch (e) {
+            return false;
+        }
+    }
+
     // El reproductor elegido por Plasma; si no tiene canción (Chrome deja uno vacío que ocultaba
-    // el widget con Spotify sonando), el que esté sonando o, si no, cualquiera con canción
+    // el widget con Spotify sonando), el que esté sonando o, si no, cualquiera con canción.
+    // Se recorren los orígenes con cuidado: si uno está corrupto, se salta y se sigue con el
+    // siguiente en lugar de dejar que el binding de QML propague el error.
     readonly property var player: {
         const chosen = mpris.currentPlayer;
-        if ((chosen?.track ?? "") !== "") {
+        if (esReproductorValido(chosen)) {
             return chosen;
         }
         let paused = null;
         for (let i = 0; i < sources.count; ++i) {
-            const source = sources.objectAt(i)?.source;
-            if ((source?.track ?? "") === "") {
+            const item = sources.objectAt(i);
+            const source = item?.source;
+            if (!esReproductorValido(source)) {
                 continue;
             }
             if (source.playbackStatus === Mpris.PlaybackStatus.Playing) {
@@ -62,13 +80,19 @@ PlasmoidItem {
     // Con la letra abierta se refresca más a menudo
     property bool lyricsOpen: false
 
-    // La posición no se notifica sola: se pide mientras suena (barra de progreso y letra)
+    // La posición no se notifica sola: se pide mientras suena (barra de progreso y letra).
+    // Sólo se pide si hay reproductor disponible y es válido, para no disparar bindings
+    // sobre un objeto MPRIS corrupto.
     Timer {
         interval: root.expanded && root.lyricsOpen ? 500 : 1000
         repeat: true
         triggeredOnStart: true
         running: root.playing
-        onTriggered: root.player?.updatePosition()
+        onTriggered: {
+            if (root.available && esReproductorValido(root.player)) {
+                root.player.updatePosition();
+            }
+        }
     }
 
     preferredRepresentation: compactRepresentation

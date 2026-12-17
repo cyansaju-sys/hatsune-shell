@@ -10,17 +10,34 @@ import "../components"
 Card {
     id: card
 
+    // Comprueba que un origen de MPRIS sea un objeto usable antes de leer sus propiedades.
+    // Algunos reproductores (Chrome, Spotify…) envían metadatos malformados por D-Bus y
+    // libkmpris puede envolver un QObject inválido, lo que derriba plasmashell al acceder
+    // a track, playbackStatus, etc. Si algo falla, se ignora ese origen.
+    function esReproductorValido(source) {
+        if (!source) {
+            return false;
+        }
+        try {
+            return (source.track ?? "") !== "";
+        } catch (e) {
+            return false;
+        }
+    }
+
     // El reproductor elegido por Plasma; si no tiene canción (Chrome deja uno vacío), el que
-    // esté sonando o, si no, cualquiera con canción
+    // esté sonando o, si no, cualquiera con canción. Se recorren los orígenes con cuidado:
+    // si uno está corrupto, se salta y se sigue con el siguiente.
     readonly property var player: {
         const chosen = mpris.currentPlayer;
-        if ((chosen?.track ?? "") !== "") {
+        if (esReproductorValido(chosen)) {
             return chosen;
         }
         let paused = null;
         for (let i = 0; i < sources.count; ++i) {
-            const source = sources.objectAt(i)?.source;
-            if ((source?.track ?? "") === "") {
+            const item = sources.objectAt(i);
+            const source = item?.source;
+            if (!esReproductorValido(source)) {
                 continue;
             }
             if (source.playbackStatus === Mpris.PlaybackStatus.Playing) {
@@ -51,13 +68,19 @@ Card {
         }
     }
 
-    // La posición no se notifica sola: se pide mientras el panel está abierto
+    // La posición no se notifica sola: se pide mientras el panel está abierto.
+    // Sólo se pide si hay reproductor disponible y es válido, para no disparar bindings
+    // sobre un objeto MPRIS corrupto.
     Timer {
         interval: 1000
         repeat: true
         triggeredOnStart: true
         running: root.expanded && card.playing
-        onTriggered: card.player?.updatePosition()
+        onTriggered: {
+            if (card.available && esReproductorValido(card.player)) {
+                card.player.updatePosition();
+            }
+        }
     }
 
     component Control: Tile {

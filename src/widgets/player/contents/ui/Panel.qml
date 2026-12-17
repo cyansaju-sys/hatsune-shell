@@ -30,14 +30,16 @@ Item {
         player.position = Math.max(0, Math.min(player.length || target, target));
     }
 
-    // Dentro del marco de Plasma (opaco y del mismo color) para conservar sus esquinas de abajo
-    // redondeadas; el radio es el del marco (14) menos su margen (4). Arriba, pegado al panel,
-    // sobresale y deja las esquinas rectas
+    // Cubre también el marco de Plasma (su margen es 4) para que no se vea su borde; el radio
+    // de abajo es el del marco (14). Arriba, pegado al panel, sobresale y deja las esquinas rectas
     Rectangle {
         anchors.fill: parent
         anchors.topMargin: -16
-        bottomLeftRadius: 10
-        bottomRightRadius: 10
+        anchors.leftMargin: -4
+        anchors.rightMargin: -4
+        anchors.bottomMargin: -4
+        bottomLeftRadius: 14
+        bottomRightRadius: 14
         color: root.bg
     }
 
@@ -54,6 +56,7 @@ Item {
     // Recortada como el fondo para no tapar las esquinas de abajo del popup
     Item {
         anchors.fill: parent
+        anchors.margins: -4
         layer.enabled: true
         layer.effect: MultiEffect {
             maskEnabled: true
@@ -77,8 +80,9 @@ Item {
     Rectangle {
         id: backdropMask
         anchors.fill: parent
-        bottomLeftRadius: 10
-        bottomRightRadius: 10
+        anchors.margins: -4
+        bottomLeftRadius: 14
+        bottomRightRadius: 14
         visible: false
         layer.enabled: true
     }
@@ -90,15 +94,15 @@ Item {
 
     component Control: Tile {
         Layout.fillWidth: false
-        Layout.preferredWidth: 44
-        implicitHeight: 34
+        Layout.preferredWidth: 40
+        implicitHeight: 40
         checked: false
     }
 
     component Skip: TextButton {
         visible: panel.player?.canSeek ?? false
         implicitHeight: 22
-        color: root.raised
+        color: "transparent"
     }
 
     component Small: Label {
@@ -115,30 +119,6 @@ Item {
         anchors.fill: parent
         anchors.margins: 12
         spacing: 8
-
-        // Selector, solo si hay varias apps con sonido (la primera fila es "automático")
-        RowLayout {
-            visible: sources.count > 2
-            spacing: 4
-
-            Repeater {
-                id: sources
-                model: root.players
-
-                delegate: TextButton {
-                    required property int index
-                    required property var model
-
-                    visible: !model.isMultiplexer
-                    Layout.fillWidth: true
-                    Layout.preferredWidth: 1
-                    implicitHeight: 22
-                    text: model.identity ?? ""
-                    color: root.player === model.container ? root.selected : root.card
-                    onClicked: root.players.currentIndex = index
-                }
-            }
-        }
 
         // Carátula (al pulsarla se trae la app al frente) o letra
         Rectangle {
@@ -197,11 +177,29 @@ Item {
             }
         }
 
+        // Título y artista, alineados a la izquierda
+        ColumnLayout {
+            Layout.topMargin: 2
+            spacing: 0
+
+            Label {
+                Layout.fillWidth: true
+                text: root.available ? panel.player.track : "Nada reproduciéndose"
+                font.bold: true
+                font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.15
+            }
+            Label {
+                Layout.fillWidth: true
+                text: root.available ? [panel.player.artist, panel.player.album].filter(Boolean).join(" - ") : "Pon algo de música"
+                color: root.dim
+            }
+        }
+
         // Progreso, con salto si la app lo permite
         ColumnLayout {
             spacing: 0
 
-            Slider {
+            Bar {
                 enabled: panel.player?.canSeek ?? false
                 to: Math.max(1, panel.player?.length ?? 1)
                 value: panel.player?.position ?? 0
@@ -251,37 +249,9 @@ Item {
             }
         }
 
-        // Volumen de la app (no el del sistema)
-        RowLayout {
-            Layout.leftMargin: 16
-            Layout.rightMargin: 16
-            spacing: 8
-            enabled: panel.player?.canControl ?? false
-
-            Kirigami.Icon {
-                Layout.preferredWidth: 18
-                Layout.preferredHeight: 18
-                source: "audio-volume-low-symbolic"
-                isMask: true
-                color: root.dim
-            }
-            Slider {
-                to: 1
-                value: panel.player?.volume ?? 0
-                onMoved: panel.player.volume = value
-            }
-            Kirigami.Icon {
-                Layout.preferredWidth: 18
-                Layout.preferredHeight: 18
-                source: "audio-volume-high-symbolic"
-                isMask: true
-                color: root.dim
-            }
-        }
-
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
-            spacing: 6
+            spacing: 8
             enabled: root.available
 
             Control {
@@ -300,8 +270,8 @@ Item {
                 onClicked: panel.player.Previous()
             }
             Control {
-                Layout.preferredWidth: 64
-                implicitHeight: 44
+                Layout.preferredWidth: 68
+                implicitHeight: 48
                 checked: true
                 icon: root.playing ? "media-playback-pause-symbolic" : "media-playback-start-symbolic"
                 tip: root.playing ? "Pausar" : "Reproducir"
@@ -325,5 +295,33 @@ Item {
                     : (status === Mpris.LoopStatus.Playlist ? Mpris.LoopStatus.Track : Mpris.LoopStatus.None)
             }
         }
+        // Volumen de la app (no el del sistema)
+        RowLayout {
+            Layout.leftMargin: 8
+            Layout.rightMargin: 8
+            spacing: 8
+            enabled: panel.player?.canControl ?? false
+
+            Kirigami.Icon {
+                Layout.preferredWidth: 18
+                Layout.preferredHeight: 18
+                source: "audio-volume-low-symbolic"
+                isMask: true
+                color: root.dim
+            }
+            Bar {
+                to: 1
+                value: panel.player?.volume ?? 0
+                onMoved: panel.player.volume = value
+            }
+            Kirigami.Icon {
+                Layout.preferredWidth: 18
+                Layout.preferredHeight: 18
+                source: "audio-volume-high-symbolic"
+                isMask: true
+                color: root.dim
+            }
+        }
+
     }
 }

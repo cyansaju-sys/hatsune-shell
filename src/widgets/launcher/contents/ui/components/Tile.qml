@@ -8,19 +8,24 @@ import org.kde.plasma.plasmoid
 Rectangle {
     id: tile
 
-    property string icon
+    property var icon
     property string tip
     property color accent: root.accent
     property bool checked: true
     property bool hasMenu: false
+    // Icono de la app a todo color, en vez de teñido
+    property bool colorful: false
 
     signal clicked()
     signal menu()
+    // Clic derecho opcional, sin flecha
+    property bool hasContext: false
+    signal context()
 
     Layout.fillWidth: true
     Layout.preferredWidth: 1
     implicitHeight: 34
-    radius: 8
+    radius: height / 2
     color: {
         const base = checked ? accent : root.raised;
         return area.pressed ? Qt.darker(base, 1.25) : (area.containsMouse ? Qt.lighter(base, 1.12) : base);
@@ -28,10 +33,10 @@ Rectangle {
 
     Kirigami.Icon {
         anchors.centerIn: parent
-        width: 20
-        height: 20
+        width: tile.colorful ? 24 : 20
+        height: width
         source: tile.icon
-        isMask: true
+        isMask: !tile.colorful
         color: tile.checked ? root.accentText : root.dim
     }
 
@@ -47,7 +52,9 @@ Rectangle {
             hoverEnabled: true
             acceptedButtons: Qt.LeftButton | Qt.RightButton
             onClicked: mouse => {
-                if (mouse.button === Qt.RightButton && tile.hasMenu) {
+                if (mouse.button === Qt.RightButton && tile.hasContext) {
+                    tile.context();
+                } else if (mouse.button === Qt.RightButton && tile.hasMenu) {
                     tile.menu();
                 } else if (mouse.button === Qt.LeftButton) {
                     tile.clicked();
